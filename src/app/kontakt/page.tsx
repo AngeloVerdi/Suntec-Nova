@@ -171,8 +171,7 @@ export default function KontaktPage() {
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#f5a800" }} />
                   <div className="text-sm text-slate-600">
-                    <div>Mo–Fr: 08:00 – 17:00 Uhr</div>
-                    <div className="text-slate-500">Sa: nach Vereinbarung</div>
+                    <div>Mo–Fr: 09:00 – 17:00 Uhr</div>
                   </div>
                 </div>
               </div>
