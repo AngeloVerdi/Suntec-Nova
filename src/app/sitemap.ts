@@ -14,6 +14,7 @@ const pages: { path: string; priority: number; freq: Freq }[] = [
   { path: "/referenzen", priority: 0.7, freq: "monthly" },
   { path: "/ueber-uns", priority: 0.6, freq: "yearly" },
   { path: "/kontakt", priority: 0.7, freq: "yearly" },
+  { path: "/fragen", priority: 0.8, freq: "monthly" },
   ...landingPages.map((l) => ({ path: `/${l.slug}`, priority: 0.8, freq: "monthly" as Freq })),
   { path: "/greentech", priority: 0.5, freq: "monthly" },
   { path: "/greentech/leistungen", priority: 0.4, freq: "monthly" },

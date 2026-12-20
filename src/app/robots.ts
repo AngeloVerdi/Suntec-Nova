@@ -6,7 +6,14 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: ["/api/"] },
-      { userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot", "Google-Extended", "ClaudeBot", "Applebot"], allow: "/" },
+      { userAgent: [
+          "Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended",
+          "OAI-SearchBot", "ChatGPT-User", "GPTBot",
+          "PerplexityBot", "Perplexity-User",
+          "Google-Extended", "GoogleOther",
+          "ClaudeBot", "Claude-SearchBot", "Claude-User",
+          "Amazonbot", "YouBot", "MistralAI-User", "CCBot",
+        ], allow: "/", disallow: ["/api/"] },
     ],
     sitemap: `${siteConfig.website}/sitemap.xml`,
     host: siteConfig.website,
