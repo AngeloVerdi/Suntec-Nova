@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Datenschutz | ${siteConfig.companyName}`,
+  title: "Datenschutz",
   description: `Datenschutzerklärung von ${siteConfig.companyName}.`,
   robots: { index: false, follow: false },
 };
@@ -41,9 +41,14 @@ export default function DatenschutzPage() {
                 "Die über die Kontaktformulare auf dieser Website übermittelten Daten (Name, E-Mail-Adresse, Telefonnummer, Nachricht) werden zum Versand der Benachrichtigungs-E-Mail an uns über den Dienst Resend (Resend Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) verarbeitet. Dies gilt für das Kontaktformular unter suntec-nova.de/kontakt sowie das Formular des Bereichs GreenTech Recycling unter suntec-nova.de/greentech/kontakt. Resend ist als Auftragsverarbeiter gemäß Art. 28 DSGVO vertraglich gebunden. Die Daten werden ausschließlich zur Weiterleitung der Anfrage genutzt und nicht dauerhaft bei Resend gespeichert. Weitere Informationen: https://resend.com/legal/privacy-policy",
             },
             {
-              title: "4. Cookies",
+              title: "4. Cookies und Einwilligung",
               content:
-                "Diese Website verwendet keine Tracking-Cookies oder Analyse-Dienste. Es werden lediglich technisch notwendige Cookies gesetzt, soweit dies für den Betrieb der Website erforderlich ist.",
+                "Technisch notwendige Speicherungen (z. B. Ihre Cookie-Auswahl im lokalen Speicher Ihres Browsers) erfolgen auf Grundlage von § 25 Abs. 2 TDDDG. Analyse-Cookies setzen wir nur, wenn Sie über das Einwilligungsfenster ausdrücklich zustimmen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Ihre Einwilligung können Sie jederzeit mit Wirkung für die Zukunft über den Link „Cookie-Einstellungen“ im Seitenfuß widerrufen.",
+            },
+            {
+              title: "4a. Google Analytics 4",
+              content:
+                "Mit Ihrer Einwilligung nutzen wir Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics verwendet Cookies, um die Nutzung der Website auszuwerten (z. B. aufgerufene Seiten, Verweildauer, ungefährer Standort, Gerätetyp sowie Klicks auf Telefon-, WhatsApp- und E-Mail-Links und das Absenden des Kontaktformulars, ohne Inhalte der Anfrage). IP-Adressen werden von Google Analytics 4 nicht gespeichert. Google-Signale und Werbefunktionen sind deaktiviert. Eine Übermittlung in die USA ist möglich; Google ist unter dem EU-U.S. Data Privacy Framework zertifiziert. Mit Google besteht ein Vertrag zur Auftragsverarbeitung. Ereignisdaten werden nach 2 Monaten automatisch gelöscht. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Weitere Informationen: https://policies.google.com/privacy",
             },
             {
               title: "5. Ihre Rechte",
@@ -66,7 +71,7 @@ export default function DatenschutzPage() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-100">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Diese Datenschutzerklärung ist ein Muster-Template. Bitte lassen
             Sie diese von einem Rechtsanwalt oder Datenschutzbeauftragten für
             Ihren konkreten Betrieb prüfen und anpassen.
