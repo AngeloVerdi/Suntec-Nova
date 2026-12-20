@@ -21,15 +21,12 @@ export const siteConfig = {
   whatsapp: "4915206066696",
   vatId: "DE368162960",
   foundedYear: "2024",
-  employeeCount: "12",
-  projectsCompleted: "300",
-  yearsExperience: "10",
 
   // Gründer / Ansprechpartner
   founder: {
     name: "Angelov Ivan Iliev",
     role: "Gründer & Geschäftsführer",
-    bio: "Angelov Ivan Iliev gründete SunTec Nova mit einer klaren Vision: Hausbesitzern im Rhein-Main-Gebiet einen ehrlichen, kompetenten Partner für die Energiewende zu bieten. Mit jahrelanger Erfahrung in der Solarbranche kennt er die Technik bis ins Detail – und weiß, was Kunden wirklich brauchen.",
+    bio: "Angelov Ivan Iliev gründete SunTec Nova mit einer klaren Vision: Hausbesitzern im Rhein-Main-Gebiet einen ehrlichen, kompetenten Partner für die Energiewende zu bieten. Mit einem eigenen Team aus Elektrikern, Heizungsbauern, Monteuren und Energieberatung begleitet SunTec Nova Privat- und Gewerbekunden von der ersten Beratung bis zur fertigen Anlage.",
     image: "/images/team/angelo.jpg", // Bitte eigenes Foto hinterlegen
   },
 
@@ -74,10 +71,6 @@ export const siteConfig = {
       name: "Aiko Solar",
       logo: "/images/partners/aiko.png",
     },
-    {
-      name: "K2 System",
-      logo: "/images/partners/k2system.png",
-    },
   ],
 
   serviceAreas: [
@@ -87,6 +80,8 @@ export const siteConfig = {
     { name: "Offenbach", slug: "offenbach" },
     { name: "Frankfurt am Main", slug: "frankfurt" },
     { name: "Gelnhausen", slug: "gelnhausen" },
+    { name: "Maintal", slug: "maintal" },
+    { name: "Rodgau", slug: "rodgau" },
     { name: "Seligenstadt", slug: "seligenstadt" },
     { name: "Rödermark", slug: "roedermark" },
     { name: "Dreieich", slug: "dreieich" },
@@ -175,7 +170,7 @@ export const siteConfig = {
     {
       question: "Welche Förderung gibt es?",
       answer:
-        "Für Wärmepumpen gibt es aktuell die Bundesförderung Effiziente Gebäude (BEG) mit einem Grundbonus von 30 %, einem Klimageschwindigkeits-Bonus von bis zu 20 % und einem Einkommens-Bonus von 30 % – insgesamt bis zu 70 % Förderung. Photovoltaikanlagen profitieren von Einspeisevergütung, Mehrwertsteuerbefreiung und attraktiven Finanzierungsangeboten der KfW. Wir begleiten Sie durch den gesamten Förderantragsprozess.",
+        "Für Wärmepumpen gibt es aktuell die Bundesförderung Effiziente Gebäude (BEG) (Antrag bei der KfW vor Auftragsvergabe): Grundförderung von 30 %, Klimageschwindigkeitsbonus (derzeit 16 %) und ein nach Einkommen gestaffelter Bonus – zusammen in der Regel bis zu 70 % der förderfähigen Kosten (Stand Dezember 2026, die Sätze sinken ab 2027 schrittweise). Photovoltaikanlagen profitieren von Einspeisevergütung, Mehrwertsteuerbefreiung und attraktiven Finanzierungsangeboten der KfW. Wir begleiten Sie durch den gesamten Förderantragsprozess.",
     },
     {
       question: "Wie läuft die Installation ab?",
@@ -219,141 +214,126 @@ export const siteConfig = {
     },
   ],
 
-  testimonials: [
-    {
-      name: "Familie Müller",
-      location: "Hanau",
-      rating: 5,
-      text: "SunTec Nova hat unsere Photovoltaikanlage und Wärmepumpe perfekt aufeinander abgestimmt. Die Beratung war ehrlich, das Team professionell und der Zeitplan wurde eingehalten. Unsere Energiekosten haben sich halbiert.",
-      project: "PV 9,2 kWp + Wärmepumpe + Speicher",
-      placeholder: true,
-    },
-    {
-      name: "Herr Schneider",
-      location: "Gelnhausen",
-      rating: 5,
-      text: "Endlich ein Anbieter, der nicht einfach irgendwas verkauft, sondern wirklich berät. Die Wärmepumpe läuft seit einem Jahr problemlos – und mit dem Solarstrom vom Dach bezahlen wir sie quasi selbst.",
-      project: "Luft-Wasser-Wärmepumpe 12 kW",
-      placeholder: true,
-    },
-    {
-      name: "Familie Hartmann",
-      location: "Seligenstadt",
-      rating: 5,
-      text: "Wir haben uns bei mehreren Anbietern beraten lassen. SunTec Nova war der einzige, der sich wirklich Zeit genommen hat und uns die Förderung vollständig erklärt hat. Absolut empfehlenswert.",
-      project: "PV 12,4 kWp + Batteriespeicher",
-      placeholder: true,
-    },
-    {
-      name: "Herr Weber",
-      location: "Offenbach",
-      rating: 5,
-      text: "Termingerecht, sauber und unkompliziert. Das Handwerksteam war professionell, die Dokumentation vollständig. Ich werde SunTec Nova jedem empfehlen, der über Wärmepumpe oder Solar nachdenkt.",
-      project: "Wärmepumpe Sanierung Altbau",
-      placeholder: true,
-    },
-  ],
+  testimonials: [] as { name: string; location: string; rating: number; text: string; project: string; placeholder?: boolean }[],
 
   processSteps: [
     {
       step: "01",
-      title: "Kostenloses Erstgespräch",
+      title: "Kostenlose Erstberatung",
       description:
-        "Wir hören zu. In einem persönlichen Gespräch – telefonisch oder vor Ort – verstehen wir Ihre Situation, Ihre Ziele und Ihr Gebäude.",
+        "Telefonisch, im Büro in Hanau oder bei Ihnen vor Ort: Wir besprechen Ziele, Verbrauch, Gebäude und Budget – kostenlos und unverbindlich.",
     },
     {
       step: "02",
-      title: "Vor-Ort-Analyse",
+      title: "Individuelle Planung und Angebotserstellung",
       description:
-        "Unser Fachberater kommt zu Ihnen. Wir begutachten Dach, Heizung, Verbrauch und prüfen die technischen Voraussetzungen.",
+        "Wir planen Ihre Anlage passend zu Gebäude, Verbrauch und Budget – herstellerunabhängig, mit transparentem Angebot.",
     },
     {
       step: "03",
-      title: "Individuelles Angebot",
+      title: "Fördermöglichkeiten und Förderanträge",
       description:
-        "Sie erhalten ein transparentes Angebot mit Systemauslegung, Wirtschaftlichkeitsberechnung und Förderübersicht. Kein Druck, kein Kleingedrucktes.",
+        "Wir zeigen Ihnen passende Förderprogramme und kümmern uns mit unserer eigenen Energieberatung um Ihre Förderanträge.",
     },
     {
       step: "04",
-      title: "Planung & Genehmigung",
+      title: "Lieferung sämtlicher Komponenten",
       description:
-        "Wir übernehmen die gesamte Planung, Netzanmeldung und Förderanträge. Sie müssen sich um nichts kümmern.",
+        "Module, Wechselrichter, Speicher, Wärmepumpe, Wallbox und Zubehör – nach Ihren Wünschen ausgewählt und komplett geliefert.",
     },
     {
       step: "05",
-      title: "Professionelle Installation",
+      title: "Fachgerechte Montage und Elektroinstallation",
       description:
-        "Unser zertifiziertes Team installiert Ihre Anlage termingerecht, sauber und nach allen Normen. Inklusive vollständiger Dokumentation.",
+        "Unsere eigenen Monteure, Elektriker und Heizungsbauer installieren Ihre Anlage sauber, termingerecht und nach den geltenden Normen.",
     },
     {
       step: "06",
-      title: "Übergabe & Support",
+      title: "Zählerschrankmodernisierung",
       description:
-        "Wir nehmen die Anlage gemeinsam mit Ihnen in Betrieb, erklären alles verständlich und sind danach als verlässlicher Ansprechpartner für Sie da.",
+        "Wenn nötig, erneuern oder erweitern wir Ihren Zählerschrank – vom eigenen Elektriker, abgestimmt mit dem Netzbetreiber.",
+    },
+    {
+      step: "07",
+      title: "Anmeldung beim Netzbetreiber",
+      description:
+        "Wir übernehmen die Anmeldung Ihrer Anlage beim Netzbetreiber und die nötigen Formalitäten.",
+    },
+    {
+      step: "08",
+      title: "Inbetriebnahme und Abnahme",
+      description:
+        "Wir nehmen Ihre Anlage in Betrieb, führen die Abnahme durch und erklären Ihnen alles verständlich.",
+    },
+    {
+      step: "09",
+      title: "Wartung, Service und Kundenbetreuung",
+      description:
+        "Auch nach der Installation sind wir Ihr Ansprechpartner – für Wartung, Service, Fragen und Erweiterungen.",
     },
   ],
 
   certifications: [
-    "VDE-zertifiziert",
-    "BAFA-anerkannt",
-    "KfW-Partner",
-    "SHK-Fachbetrieb",
-    "BEG-förderfähig",
-    "20 Jahre Garantie auf Module",
+    "Eigene Elektriker",
+    "Eigene Heizungsbauer",
+    "Eigene Monteure",
+    "Eigene Energieberatung",
+    "Herstellerunabhängig",
+    "Komplettservice aus einer Hand",
   ],
 
   seo: {
     home: {
-      title: "SunTec Nova Hanau | Photovoltaik & Wärmepumpe im Rhein-Main-Gebiet",
+      title: "Photovoltaik & Wärmepumpe Hanau | SunTec Nova GmbH",
       description:
-        "Photovoltaik und Wärmepumpen aus einer Hand – regional, persönlich, professionell. SunTec Nova berät und installiert in Hanau, Main-Kinzig-Kreis, Aschaffenburg und Umgebung. ☎ 0152 06066696",
+        "Komplettservice für Photovoltaik, Wärmepumpe, Speicher und Wallbox – von der Beratung bis zur Inbetriebnahme. Herstellerunabhängig, Hanau & Rhein-Main.",
       keywords:
         "Photovoltaik Hanau, Wärmepumpe Hanau, Solar Rhein-Main, Energieberatung Hanau, SunTec Nova",
     },
     waermepumpe: {
-      title: "Wärmepumpe Hanau & Rhein-Main | Installation & Beratung | SunTec Nova",
+      title: "Wärmepumpe Hanau & Rhein-Main – Installation",
       description:
-        "Wärmepumpe in Hanau, Main-Kinzig-Kreis, Aschaffenburg und Offenbach – Beratung, Planung und Installation. Bis zu 70 % BEG-Förderung. Jetzt kostenlos beraten lassen. ☎ 0152 06066696",
+        "Wärmepumpe in Hanau, Offenbach, Aschaffenburg und im Main-Kinzig-Kreis: herstellerunabhängige Beratung, Planung und Installation. ☎ 0152 06066696",
       keywords:
         "Wärmepumpe Hanau, Wärmepumpe Main-Kinzig-Kreis, Wärmepumpe Aschaffenburg, Wärmepumpe Rhein-Main, BEG Förderung",
     },
     photovoltaik: {
-      title: "Photovoltaik Hanau & Rhein-Main | Solaranlage Installation | SunTec Nova",
+      title: "Photovoltaik Hanau & Rhein-Main – mit Speicher",
       description:
         "Photovoltaik in Hanau, Offenbach, Aschaffenburg und Frankfurt Umgebung – eigenen Strom erzeugen, Kosten senken. 0 % MwSt. Kostenlose Beratung. ☎ 0152 06066696",
       keywords:
         "Photovoltaik Hanau, Solaranlage Rhein-Main, Photovoltaik Main-Kinzig-Kreis, Solar Frankfurt Umgebung, PV Anlage",
     },
     ueberUns: {
-      title: "Über uns | SunTec Nova – Ihr Energiepartner im Rhein-Main-Gebiet | Hanau",
+      title: "Über uns – Fachbetrieb aus Hanau",
       description:
-        "Lernen Sie SunTec Nova kennen – regionaler Fachbetrieb für Photovoltaik und Wärmepumpen in Hanau. Gegründet von Angelov Ivan Iliev. Seit Jahren verlässlich, persönlich, kompetent.",
+        "SunTec Nova GmbH aus Hanau: herstellerunabhängiger Fachbetrieb für Photovoltaik, Wärmepumpen, Speicher und Elektro. Gegründet von Angelov Ivan Iliev.",
       keywords:
         "SunTec Nova, Angelov Ivan Iliev, Energiepartner Hanau, Fachbetrieb Photovoltaik Wärmepumpe Hanau",
     },
     kontakt: {
-      title: "Kontakt | Kostenlose Beratung anfragen | SunTec Nova Hanau",
+      title: "Kontakt & kostenlose Beratung in Hanau",
       description:
-        "Kontaktieren Sie SunTec Nova für Ihre kostenlose Energieberatung in Hanau und dem Rhein-Main-Gebiet. ☎ 0152 06066696 | info@suntec-nova.de – schnelle Antwort garantiert.",
+        "Kostenlose Beratung zu Photovoltaik, Wärmepumpe und Speicher in Hanau und im Rhein-Main-Gebiet. ☎ 0152 06066696, WhatsApp oder Formular.",
       keywords:
         "Kontakt SunTec Nova, Energieberatung Hanau, Solar Wärmepumpe Beratung, Anfrage Photovoltaik",
     },
     foerderung: {
-      title: "Förderung Photovoltaik & Wärmepumpe 2026 | BEG, KfW | SunTec Nova Hanau",
+      title: "Förderung Wärmepumpe & Photovoltaik – BEG, KfW",
       description:
-        "Alle aktuellen Förderprogramme für Photovoltaik und Wärmepumpen: BEG bis 70 %, KfW-Kredit, 0 % MwSt. Wir beantragen die Förderung für Sie. Kostenlose Beratung.",
+        "Alle aktuellen Förderprogramme für Photovoltaik und Wärmepumpen: BEG bis 70 %, KfW-Kredit, 0 % MwSt. Förderanträge mit unserer eigenen Energieberatung.",
       keywords:
         "Förderung Wärmepumpe, BEG Förderung, KfW Photovoltaik, Bundesförderung Effiziente Gebäude, Heizungsförderung Hanau",
     },
     referenzen: {
-      title: "Referenzen & Projekte | Photovoltaik & Wärmepumpe | SunTec Nova",
+      title: "Projekte – Photovoltaik & Wärmepumpe Hanau",
       description:
-        "Über 300 erfolgreich abgeschlossene PV- und Wärmepumpen-Projekte im Rhein-Main-Gebiet. Sehen Sie unsere Referenzen aus Hanau, Main-Kinzig-Kreis und Umgebung.",
+        "Echte Projektfotos von SunTec Nova: Photovoltaik, Wärmepumpen, Zählerschränke und Wallboxen aus Hanau, dem Main-Kinzig-Kreis und dem Rhein-Main-Gebiet.",
       keywords:
         "Referenzen Photovoltaik Hanau, Projekte Wärmepumpe Rhein-Main, SunTec Nova Erfahrungen",
     },
     wartung: {
-      title: "Wartung & Reinigung PV-Anlage Hanau | SunTec Nova",
+      title: "Wartung & Reinigung von PV-Anlagen in Hanau",
       description:
         "Professionelle Wartung und Reinigung Ihrer Photovoltaikanlage im Rhein-Main-Gebiet. Regelmäßige Inspektion sichert volle Leistung und Garantieansprüche.",
       keywords:
