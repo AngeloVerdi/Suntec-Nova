@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
-    const data = await req.json();
+    const raw = await req.json();
+    // Eingaben für die HTML-E-Mail maskieren (Schutz vor eingeschleustem HTML)
+    const esc = (v: unknown) =>
+      String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+    const data: Record<string, string> = Object.fromEntries(
+      Object.entries(raw ?? {}).map(([k, v]) => [k, esc(v)])
+    );
 
     const interestMap: Record<string, string> = {
       photovoltaik: "Photovoltaikanlage",
