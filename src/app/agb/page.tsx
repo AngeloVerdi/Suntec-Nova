@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `AGB | ${siteConfig.companyName}`,
+  title: "AGB",
   description: `Allgemeine Geschäftsbedingungen von ${siteConfig.companyName}, ${siteConfig.city}.`,
   robots: { index: false, follow: false },
 };
@@ -81,7 +81,7 @@ export default function AGBPage() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-100">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Diese AGB sind ein Muster-Template. Bitte lassen Sie diese von
             einem Rechtsanwalt für Ihren konkreten Betrieb prüfen und anpassen.
             Stand: {new Date().getFullYear()}
