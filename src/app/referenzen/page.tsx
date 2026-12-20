@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ContactForm from "@/components/sections/ContactForm";
+import CustomerReviews from "@/components/sections/CustomerReviews";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -127,6 +128,8 @@ export default function ReferenzenPage() {
           </p>
         </div>
       </section>
+
+      <CustomerReviews compact />
 
       <section className="py-20" style={{ background: "linear-gradient(135deg, #f5a800, #d4900a)" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
