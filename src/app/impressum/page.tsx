@@ -3,7 +3,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Impressum | ${siteConfig.companyName}`,
+  title: "Impressum",
   description: `Impressum und Angaben gemäß § 5 TMG für ${siteConfig.companyName}, ${siteConfig.city}.`,
   robots: { index: false, follow: false },
 };
@@ -80,7 +80,7 @@ export default function ImpressumPage() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-100">
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             Bitte ersetzen Sie die Platzhalter [in eckigen Klammern] durch Ihre
             tatsächlichen Unternehmensdaten, bevor Sie diese Seite veröffentlichen.
           </p>
