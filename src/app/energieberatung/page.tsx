@@ -23,12 +23,12 @@ import WirtschaftlichkeitsRechner from "@/components/sections/Wirtschaftlichkeit
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Energieberatung Hanau & Rhein-Main | ${siteConfig.companyName}`,
+  title: "Energieberatung Hanau & Rhein-Main",
   description:
     "Kostenlose Energieberatung im Rhein-Main-Gebiet. SunTec Nova analysiert Ihren Energiebedarf und zeigt Ihnen, wie Sie mit Photovoltaik und Wärmepumpe dauerhaft Kosten sparen können.",
   alternates: { canonical: `${siteConfig.website}/energieberatung` },
   openGraph: {
-    title: `Energieberatung Hanau & Rhein-Main | ${siteConfig.companyName}`,
+    title: "Energieberatung Hanau & Rhein-Main",
     description: "Kostenlose Energieberatung – wir analysieren Ihren Energiebedarf und zeigen Ihnen die besten Lösungen für Ihr Zuhause.",
     url: `${siteConfig.website}/energieberatung`,
   },
@@ -102,8 +102,8 @@ const vorteile = [
   "Herstellerunabhängige Beratung",
   "Kombinationslösungen PV + Wärmepumpe + Speicher",
   "Förderanträge übernehmen wir für Sie",
-  "Über 10 Jahre Erfahrung im Rhein-Main-Gebiet",
-  "BAFA-anerkannte Fachberatung",
+  "Eigene Energieberatung im Team",
+  "Für Privat- und Gewerbekunden",
   "Transparente Wirtschaftlichkeitsberechnung",
 ];
 
@@ -205,11 +205,11 @@ export default function EnergieberatungPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
             {ablauf.map((step) => (
               <div key={step.step} className="relative">
-                <div className="text-5xl font-black mb-4" style={{ color: "rgba(245,168,0,0.3)" }}>
-                  {step.step}
-                </div>
+                <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold mb-4" style={{ background: "#f5a800", color: "#071428" }} aria-hidden="true">
+                  {Number(step.step)}
+                </span>
                 <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed">{step.description}</p>
+                <p className="text-sm text-slate-300 leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -255,14 +255,14 @@ export default function EnergieberatungPage() {
                   <Euro className="w-6 h-6" style={{ color: "#f5a800" }} />
                   <h3 className="font-bold text-[#071428]">Bis zu 70 % Förderung</h3>
                 </div>
-                <p className="text-sm text-slate-600">Für Wärmepumpen gibt es bis zu 70 % staatliche Förderung. Wir beantragen alle Förderungen für Sie – von KfW bis BAFA.</p>
+                <p className="text-sm text-slate-600">Für Wärmepumpen gibt es bis zu 70 % staatliche Förderung. Unsere eigene Energieberatung kümmert sich um Ihre Förderanträge.</p>
               </div>
               <div className="p-6 rounded-2xl border-l-4" style={{ borderColor: "#f5a800", background: "rgba(245,168,0,0.05)" }}>
                 <div className="flex items-center gap-3 mb-3">
                   <Shield className="w-6 h-6" style={{ color: "#f5a800" }} />
-                  <h3 className="font-bold text-[#071428]">20 Jahre Garantie</h3>
+                  <h3 className="font-bold text-[#071428]">Herstellergarantien</h3>
                 </div>
-                <p className="text-sm text-slate-600">Qualitätsmodule mit 20 Jahren Produktgarantie und bis zu 25 Jahren Leistungsgarantie. Ihre Investition ist langfristig abgesichert.</p>
+                <p className="text-sm text-slate-600">Module, Wechselrichter und Speicher kommen mit den Garantien des jeweiligen Herstellers. Wir erklären Ihnen die Garantiebedingungen vor der Auftragsvergabe.</p>
               </div>
             </div>
           </div>
