@@ -180,7 +180,7 @@ export const siteConfig = {
     {
       question: "Wie lange dauert ein Projekt?",
       answer:
-        "Von der Auftragserteilung bis zur Inbetriebnahme dauert es je nach Kapazität und Genehmigungslage typischerweise 6 bis 12 Wochen. Wir halten Sie jederzeit über den aktuellen Stand informiert.",
+        "Schnell: Von der Anfrage bis zur fertigen Montage dauert es bei uns maximal 2 Wochen – mit eigenem Team und ohne lange Wartezeiten. Wir halten Sie jederzeit über den aktuellen Stand informiert.",
     },
     {
       question: "Für wen lohnt sich eine Photovoltaikanlage?",
@@ -210,7 +210,7 @@ export const siteConfig = {
     {
       question: "Wie schnell bekomme ich ein Angebot?",
       answer:
-        "Nach Ihrem Erstgespräch und der Vor-Ort-Begehung erhalten Sie Ihr individuelles Angebot in der Regel innerhalb von 5 bis 7 Werktagen. Kontaktieren Sie uns – wir melden uns schnell.",
+        "Nach Ihrem Erstgespräch und der Vor-Ort-Begehung erhalten Sie Ihr individuelles Angebot zügig – denn von der Anfrage bis zur fertigen Montage vergehen bei uns maximal 2 Wochen. Kontaktieren Sie uns – wir melden uns schnell.",
     },
   ],
 
