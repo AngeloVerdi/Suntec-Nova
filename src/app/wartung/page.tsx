@@ -112,8 +112,10 @@ export default function WartungPage() {
           muted
           loop
           playsInline
+          preload="metadata"
+          poster="/images/wartung-video-poster.jpg"
         >
-          <source src="/images/video-wartung.mp4" type="video/mp4" />
+          <source src="/images/wartung-video.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(7,20,40,0.90) 0%, rgba(14,34,68,0.82) 100%)" }} />
         <div
@@ -139,7 +141,7 @@ export default function WartungPage() {
               <span style={{ color: "#f5a800" }}>Topform halten.</span>
             </h1>
             <p className="text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
-              Eine saubere, gewartete PV-Anlage produziert bis zu 30 % mehr Strom
+              Eine saubere, gewartete PV-Anlage produziert spürbar mehr Strom
               als eine vernachlässigte. SunTec Nova bietet professionelle
               Wartung, Inspektion und Reinigung im Rhein-Main-Gebiet – damit
               Ihre Investition dauerhaft rentabel bleibt.
@@ -201,9 +203,9 @@ export default function WartungPage() {
                   <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "#e85c0c" }} />
                   <div>
                     <p className="font-semibold text-[#071428] text-sm mb-1">
-                      Bis zu 30 % Ertragsverlust durch Verschmutzung
+                      Ertragsverluste durch Verschmutzung
                     </p>
-                    <p className="text-xs text-slate-600 leading-relaxed">
+                    <p className="text-sm text-slate-600 leading-relaxed">
                       Staub, Vogelkot und Moos können die Modulleistung
                       erheblich reduzieren – ohne dass es sichtbar auffällt.
                       Bei einer 8 kWp-Anlage entspricht das Einsparverlusten
@@ -230,14 +232,14 @@ export default function WartungPage() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { value: "bis 30 %", label: "Ertragsverlust durch Schmutz", sub: "bei stark verschmutzten Modulen" },
-                { value: "2× / Jahr", label: "Empfohlene Reinigung", sub: "in städtischen Lagen" },
-                { value: "1× / 2 J.", label: "Professionelle Inspektion", sub: "für Garantieerhalt" },
-                { value: "10+ J.", label: "Lebensdauer", sub: "bei regelmäßiger Wartung" },
+                { value: "Nach Bedarf", label: "Reinigung", sub: "z. B. in staubigen Lagen" },
+                { value: "Alle 2 J.", label: "Professionelle Inspektion", sub: "empfohlen" },
+                { value: "25+ J.", label: "Lebensdauer", sub: "typisch für PV-Module" },
               ].map((stat, i) => (
                 <div key={i} className="rounded-2xl p-5 bg-[#f8fafc] border border-slate-100 text-center">
                   <div className="font-black text-xl text-[#071428] mb-1">{stat.value}</div>
                   <div className="text-xs font-semibold text-slate-600 mb-0.5">{stat.label}</div>
-                  <div className="text-[10px] text-slate-400">{stat.sub}</div>
+                  <div className="text-xs text-slate-500">{stat.sub}</div>
                 </div>
               ))}
             </div>
@@ -263,7 +265,7 @@ export default function WartungPage() {
                   <item.icon className="w-6 h-6" style={{ color: "#f5a800" }} />
                 </div>
                 <h3 className="text-sm font-bold text-[#071428] mb-2">{item.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
@@ -272,9 +274,8 @@ export default function WartungPage() {
 
       {/* ─── VIDEO ────────────────────────────────────────── */}
       <section className="bg-black">
-        <video className="w-full max-h-[480px] object-cover" autoPlay muted loop playsInline>
-          <source src="/images/video-hero.mov" type="video/quicktime" />
-          <source src="/images/video-wartung.mp4" type="video/mp4" />
+        <video className="w-full max-h-[480px] object-cover" autoPlay muted loop playsInline preload="none" poster="/images/hero-video-poster.jpg">
+          <source src="/images/hero-video.mp4" type="video/mp4" />
         </video>
       </section>
 
@@ -319,7 +320,7 @@ export default function WartungPage() {
             <div className="grid grid-cols-2 gap-4">
               {reinigungInfo.map((info, i) => (
                 <div key={i} className="bg-[#f8fafc] rounded-2xl p-5 border border-slate-100">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
                     {info.label}
                   </h4>
                   <ul className="space-y-2">
@@ -404,13 +405,13 @@ export default function WartungPage() {
                     <div className="flex justify-between items-start mb-1">
                       <h4 className="font-semibold text-white text-sm">{pkg.name}</h4>
                       <span
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                        className="text-xs font-bold px-2 py-0.5 rounded-full"
                         style={{ background: pkg.highlight ? "#f5a800" : "rgba(255,255,255,0.1)", color: "white" }}
                       >
                         {pkg.tag}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed">{pkg.desc}</p>
+                    <p className="text-sm text-slate-300 leading-relaxed">{pkg.desc}</p>
                   </div>
                 ))}
               </div>
