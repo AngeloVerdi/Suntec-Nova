@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Star, ExternalLink, PenLine } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import TrustpilotWidget from "@/components/sections/TrustpilotWidget";
 import { reviews } from "@/config/reviews";
 
 // „Das sagen unsere Kunden“ – ohne externe Skripte und Cookies:
@@ -63,6 +64,9 @@ export default function CustomerReviews({ compact = false }: { compact?: boolean
               Sie waren mit uns zufrieden – oder haben Verbesserungsvorschläge? Teilen Sie Ihre Erfahrung
               mit anderen Hauseigentümern auf Trustpilot.
             </p>
+            <div className="mb-4">
+              <TrustpilotWidget />
+            </div>
             <div className="mt-auto flex flex-col sm:flex-row gap-3">
               <a
                 href={reviews.trustpilot.writeUrl}
