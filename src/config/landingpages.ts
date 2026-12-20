@@ -8,7 +8,7 @@ export type LandingFaq = { question: string; answer: string };
 export type LandingPage = {
   slug: string;
   kind: "region" | "leistung" | "gewerbe";
-  service: "Photovoltaik" | "Wärmepumpe" | "Stromspeicher" | "Wallbox" | "Elektro" | "Notstrom";
+  service: "Photovoltaik" | "Wärmepumpe" | "Stromspeicher" | "Wallbox" | "Elektro" | "Notstrom" | "Komplettservice";
   area?: string;
   label?: string;
   title: string; // <title>
@@ -783,4 +783,118 @@ export const landingPages: LandingPage[] = [
       { href: "/photovoltaik-gewerbe", label: "Gewerbe" },
     ],
   },
+  {
+    slug: "komplettservice",
+    label: "Komplettservice aus einer Hand",
+    kind: "leistung",
+    service: "Komplettservice",
+    title: "Photovoltaik, Wärmepumpe, Wallbox & Elektro aus einer Hand – Hanau, Rhein-Main",
+    description:
+      "SunTec Nova aus Hanau: Photovoltaik, Wärmepumpen, Stromspeicher, Wallboxen, Notstrom, Elektroinstallation und Zählerschrank aus einer Hand – mit eigenem Team, herstellerunabhängig, im ganzen Rhein-Main-Gebiet.",
+    h1: "Photovoltaik, Wärmepumpe, Wallbox und Elektro – alles aus einer Hand",
+    intro:
+      "Bei SunTec Nova bekommen Sie alle Gewerke für Ihre Energiewende von einem Unternehmen: Photovoltaik, Stromspeicher, Wärmepumpe, Wallbox, Notstrom sowie Elektroinstallation und Zählerschrank. Geplant und montiert von unseren eigenen Elektrikern, Heizungsbauern und Monteuren – mit eigener Energieberatung und einem festen Ansprechpartner.",
+    image: "/images/pv-installation.jpg",
+    imageAlt: "Komplettservice für Photovoltaik, Wärmepumpe und Elektro von SunTec Nova",
+    photo: { src: "/images/projekte/waermepumpe-bosch-und-pv-anlage-einfamilienhaus-suntec-nova-hanau.jpg", alt: "Wärmepumpe und Photovoltaikanlage an einem Einfamilienhaus – Projekt von SunTec Nova" },
+    highlights: [
+      "Photovoltaik und Stromspeicher",
+      "Wärmepumpen aller gängigen Hersteller",
+      "Wallboxen und Ladeinfrastruktur",
+      "Elektroinstallation, Zählerschrank und Notstrom",
+      "Eigene Elektriker, Heizungsbauer, Monteure und Energieberatung",
+      "Von der Anfrage bis zur fertigen Montage in maximal 2 Wochen",
+    ],
+    sectionTitle: "Ein Unternehmen statt vieler Handwerker",
+    sectionText: [
+      "Wer Photovoltaik, Wärmepumpe und Wallbox einzeln beauftragt, muss mehrere Firmen koordinieren – Solarteur, Heizungsbauer und Elektriker. Bei SunTec Nova liegt alles in einer Hand: Wir planen die Systeme aufeinander abgestimmt, damit Ihr Solarstrom Wärmepumpe, Speicher und E-Auto optimal versorgt.",
+      "Unser Komplettservice umfasst: kostenlose Erstberatung, individuelle Planung und Angebotserstellung, Unterstützung bei Fördermöglichkeiten und Förderanträgen, Lieferung sämtlicher Komponenten, fachgerechte Montage und Elektroinstallation, Zählerschrankmodernisierung, Anmeldung beim Netzbetreiber, Inbetriebnahme und Abnahme sowie Wartung, Service und Kundenbetreuung danach.",
+      "Wir sind herstellerunabhängig: Module, Wechselrichter, Speicher, Wärmepumpen und Wallboxen wählen Sie nach Wunsch und Budget – wir beraten Sie dazu neutral.",
+    ],
+    localTitle: "Für Privat- und Gewerbekunden im Rhein-Main-Gebiet",
+    localText: [
+      "Wir arbeiten für Eigentümer von Einfamilien- und Mehrfamilienhäusern ebenso wie für Unternehmen, Hausverwaltungen und Einrichtungen.",
+      "Einsatzgebiet: Hanau, Main-Kinzig-Kreis, Frankfurt am Main, Offenbach, Aschaffenburg, Maintal, Rodgau, Seligenstadt, Gelnhausen und das gesamte Rhein-Main-Gebiet.",
+    ],
+    faq: [
+      {
+        question: "Welche Firma bietet Photovoltaik, Wärmepumpen, Wallboxen und Elektroinstallationen aus einer Hand an?",
+        answer:
+          "SunTec Nova aus Hanau bietet Photovoltaik, Wärmepumpen, Stromspeicher, Wallboxen, Notstrom, Elektroinstallation und Zählerschrank aus einer Hand an – mit eigenen Elektrikern, Heizungsbauern, Monteuren und eigener Energieberatung, im gesamten Rhein-Main-Gebiet.",
+      },
+      {
+        question: "Muss ich mehrere Handwerker beauftragen?",
+        answer:
+          "Nein. Alle Arbeiten von der Planung über Montage und Elektroinstallation bis zur Anmeldung beim Netzbetreiber übernimmt unser eigenes Team. Sie haben einen Ansprechpartner.",
+      },
+      {
+        question: "Wie lange dauert die Umsetzung?",
+        answer: "Von der Anfrage bis zur fertigen Montage dauert es bei uns maximal 2 Wochen.",
+      },
+      kontaktFaq,
+    ],
+    related: [
+      { href: "/photovoltaik", label: "Photovoltaik" },
+      { href: "/waermepumpe", label: "Wärmepumpe" },
+      { href: "/wallbox", label: "Wallbox" },
+      { href: "/zaehlerschrank-erneuern", label: "Zählerschrank" },
+    ],
+  },
+  {
+    slug: "waermepumpe-foerderung",
+    label: "Wärmepumpe mit Förderberatung",
+    kind: "leistung",
+    service: "Wärmepumpe",
+    title: "Wärmepumpe mit Förderberatung – Hanau & Rhein-Main | SunTec Nova",
+    description:
+      "Wärmepumpe inklusive Förderberatung: SunTec Nova aus Hanau unterstützt bei BEG-Förderung und Antrag, plant und installiert mit eigenen Heizungsbauern, Elektrikern und eigener Energieberatung. Alle Hersteller.",
+    h1: "Wärmepumpe inklusive Förderberatung – Planung, Antrag, Montage",
+    intro:
+      "Sie möchten auf eine Wärmepumpe umsteigen und die staatliche Förderung nutzen? SunTec Nova berät Sie zu den Fördermöglichkeiten, unterstützt bei den Förderanträgen und installiert Ihre Wärmepumpe mit eigenen Heizungsbauern und Elektrikern – mit eigener Energieberatung im Team.",
+    image: "/images/pv-installation.jpg",
+    imageAlt: "Wärmepumpe mit Förderberatung von SunTec Nova",
+    photo: { src: "/images/projekte/waermepumpe-bosch-und-pv-anlage-einfamilienhaus-suntec-nova-hanau.jpg", alt: "Bosch-Wärmepumpe an einem Einfamilienhaus – Projekt von SunTec Nova" },
+    highlights: [
+      "Kostenlose Erstberatung und Prüfung vor Ort",
+      "Eigene Energieberatung für Förderung und Antrag",
+      "Eigene Heizungsbauer und Elektriker für die Montage",
+      "Freie Herstellerwahl, z. B. Vaillant, Viessmann, Bosch, Buderus, Stiebel Eltron, Daikin oder Roth",
+      "Kombination mit Photovoltaik und Stromspeicher möglich",
+    ],
+    sectionTitle: "So nutzen Sie die Förderung für Ihre Wärmepumpe",
+    sectionText: [
+      "Für den Heizungstausch gibt es die Bundesförderung für effiziente Gebäude (BEG) über die KfW. Sie setzt sich aus einer Grundförderung von 30 % sowie möglichen Boni zusammen (Klimageschwindigkeitsbonus, einkommensabhängiger Bonus) – zusammen in der Regel bis zu 70 % der förderfähigen Kosten (Stand Dezember 2026).",
+      "Wichtig: Der Förderantrag muss gestellt werden, bevor der Auftrag verbindlich vergeben wird. Deshalb klären wir die Förderung gleich in der Erstberatung und begleiten Sie durch den Ablauf.",
+      "Anschließend planen wir die passende Wärmepumpe für Gebäude, Heizlast und Budget, liefern alle Komponenten und installieren die Anlage mit eigenem Team – inklusive Elektroanschluss, Inbetriebnahme und Betreuung danach.",
+    ],
+    localTitle: "Wärmepumpe im Rhein-Main-Gebiet",
+    localText: [
+      "Wir installieren Wärmepumpen in Hanau, im Main-Kinzig-Kreis, in Frankfurt, Offenbach, Aschaffenburg, Maintal, Rodgau, Seligenstadt, Gelnhausen und im gesamten Rhein-Main-Gebiet.",
+      "Von der Anfrage bis zur fertigen Montage dauert es bei uns maximal 2 Wochen.",
+    ],
+    faq: [
+      {
+        question: "Wer installiert Wärmepumpen inklusive Förderberatung in Hanau?",
+        answer:
+          "SunTec Nova aus Hanau installiert Wärmepumpen und unterstützt bei Fördermöglichkeiten und Förderanträgen – mit eigener Energieberatung, eigenen Heizungsbauern und Elektrikern.",
+      },
+      {
+        question: "Wie hoch ist die Förderung für eine Wärmepumpe?",
+        answer:
+          "Über die BEG (KfW) sind 30 % Grundförderung plus mögliche Boni drin – zusammen in der Regel bis zu 70 % der förderfähigen Kosten (Stand Dezember 2026). Welche Boni für Sie gelten, prüfen wir in der kostenlosen Erstberatung.",
+      },
+      {
+        question: "Wann muss der Förderantrag gestellt werden?",
+        answer: "Vor der verbindlichen Auftragsvergabe. Deshalb klären wir die Förderung, bevor es losgeht.",
+      },
+      kontaktFaq,
+    ],
+    related: [
+      { href: "/waermepumpe", label: "Wärmepumpe" },
+      { href: "/foerderung", label: "Förderung" },
+      { href: "/waermepumpe-frankfurt", label: "Wärmepumpe Frankfurt" },
+      { href: "/waermepumpe-offenbach", label: "Wärmepumpe Offenbach" },
+    ],
+  },
 ];
+
