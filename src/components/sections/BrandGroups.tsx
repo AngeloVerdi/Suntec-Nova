@@ -20,17 +20,17 @@ export default function BrandGroups() {
                 <span className="inline-block w-1.5 h-4 rounded-sm" style={{ background: "#f5a800" }} />
                 {g.title}
               </h3>
-              <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3">
+              <ul className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3">
                 {g.brands.map((b) => (
                   <li
                     key={g.title + b.name}
-                    className="h-16 sm:h-20 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center px-3"
+                    className="h-14 sm:h-20 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center px-2 sm:px-3"
                   >
                     {b.logo ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={b.logo} alt={`${b.name} Logo`} loading="lazy" className="max-h-10 sm:max-h-12 max-w-full w-auto object-contain" />
+                      <img src={b.logo} alt={`${b.name} Logo`} loading="lazy" className="max-h-8 sm:max-h-12 max-w-full w-auto object-contain" />
                     ) : (
-                      <span className="text-center text-sm sm:text-base font-semibold text-slate-800 leading-tight">{b.name}</span>
+                      <span className="text-center text-xs sm:text-base font-semibold text-slate-800 leading-tight">{b.name}</span>
                     )}
                   </li>
                 ))}
