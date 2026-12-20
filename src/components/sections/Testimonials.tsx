@@ -40,7 +40,7 @@ export default function Testimonials() {
                   {t.project}
                 </div>
                 {t.placeholder && (
-                  <div className="text-[10px] text-slate-400 mt-1">
+                  <div className="text-xs text-slate-500 mt-1">
                     * Beispieltestimonial – Platzhalter
                   </div>
                 )}
@@ -48,7 +48,7 @@ export default function Testimonials() {
             </div>
           ))}
         </div>
-        <p className="text-center text-sm text-slate-400 mt-6">
+        <p className="text-center text-sm text-slate-500 mt-6">
           * Testimonials sind Beispieldaten. Bitte ersetzen Sie diese durch echte Kundenbewertungen.
         </p>
       </div>

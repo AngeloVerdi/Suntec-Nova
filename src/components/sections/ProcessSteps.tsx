@@ -17,14 +17,17 @@ export default function ProcessSteps() {
               key={i}
               className="relative p-6 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/8 transition-colors"
             >
-              <div
-                className="text-5xl font-black mb-4 leading-none"
-                style={{ color: "rgba(245,168,0,0.2)" }}
-              >
-                {step.step}
+              <div className="flex items-center gap-3 mb-3">
+                <span
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0"
+                  style={{ background: "#f5a800", color: "#071428" }}
+                  aria-hidden="true"
+                >
+                  {Number(step.step)}
+                </span>
+                <h3 className="text-base font-bold text-white leading-snug">{step.title}</h3>
               </div>
-              <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">
+              <p className="text-sm text-slate-300 leading-relaxed">
                 {step.description}
               </p>
             </div>

@@ -344,7 +344,7 @@ export default function ContactForm() {
             onChange={handleChange}
             className="mt-0.5 w-4 h-4 rounded border-slate-300 accent-[#f5a800]"
           />
-          <label htmlFor="consent" className="text-xs text-slate-500 leading-relaxed">
+          <label htmlFor="consent" className="text-sm text-slate-500 leading-relaxed">
             Ich stimme zu, dass meine Daten zur Bearbeitung meiner Anfrage verwendet werden.{" "}
             <a href="/datenschutz" className="underline hover:text-slate-700">Datenschutzerklärung</a>
           </label>

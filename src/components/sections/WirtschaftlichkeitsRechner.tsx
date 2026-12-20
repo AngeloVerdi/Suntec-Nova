@@ -105,7 +105,7 @@ function PVRechner() {
     <div>
       {/* Preset Buttons */}
       <div className="px-8 pt-6 pb-0">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
           Schnellauswahl Anlagenpaket
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -123,9 +123,9 @@ function PVRechner() {
                 {p.kwp} kWp
               </div>
               <div className="text-xs font-semibold text-slate-600">{p.label}</div>
-              <div className="text-[10px] text-slate-400 mt-0.5">{p.desc}</div>
+              <div className="text-xs text-slate-500 mt-0.5">{p.desc}</div>
               {p.speicher > 0 && (
-                <div className="text-[10px] font-semibold mt-1.5 px-1.5 py-0.5 rounded-full inline-block"
+                <div className="text-xs font-semibold mt-1.5 px-1.5 py-0.5 rounded-full inline-block"
                   style={{ background: "rgba(245,168,0,0.12)", color: "#d4900a" }}>
                   + {p.speicher} kWh Speicher
                 </div>
@@ -140,7 +140,7 @@ function PVRechner() {
         <div className="px-8 pb-8 space-y-5 lg:border-r border-slate-100">
           <div className="flex items-center gap-3">
             <div className="flex-1 h-px bg-slate-100" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Individuelle Einstellungen</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Individuelle Einstellungen</span>
             <div className="flex-1 h-px bg-slate-100" />
           </div>
 
@@ -162,22 +162,22 @@ function PVRechner() {
                 onChange={s.onChange}
                 className="w-full h-2 rounded-full appearance-none cursor-pointer"
                 style={{ accentColor: "#f5a800" }} />
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <div className="flex justify-between text-xs text-slate-500 mt-1">
                 <span>{s.minLabel}</span>
-                {s.sub && <span className="text-slate-500 text-[11px]">{s.sub}</span>}
+                {s.sub && <span className="text-slate-500 text-xs">{s.sub}</span>}
                 <span>{s.maxLabel}</span>
               </div>
             </div>
           ))}
 
-          <div className="text-xs text-slate-400 bg-slate-50 rounded-xl p-3">
+          <div className="text-xs text-slate-500 bg-slate-50 rounded-xl p-3">
             📍 Region Hessen · Einspeisevergütung 7,70 ct/kWh (bis 10 kWp, ab 08/2026) · Richtwerte
           </div>
         </div>
 
         {/* Ergebnis */}
         <div className="px-8 pb-8 pt-6 lg:pt-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Ihre geschätzte Ersparnis</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Ihre geschätzte Ersparnis</p>
           <div className="grid grid-cols-2 gap-3 mb-4">
             {[
               { val: fmtEuro(r.jErsparnis), label: "Ersparnis pro Jahr" },
@@ -193,7 +193,7 @@ function PVRechner() {
 
           {/* Kosten */}
           <div className="rounded-xl p-4 mb-4" style={{ background: "rgba(7,20,40,0.04)", border: "1px solid rgba(7,20,40,0.07)" }}>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Investitionskosten (ca.)</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Investitionskosten (ca.)</p>
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between"><span className="text-slate-600">PV-Anlage ({anlageKwp} kWp)</span><span className="font-semibold text-[#071428]">{fmtEuro(r.anlageKosten)}</span></div>
               {speicherKwh > 0 && <div className="flex justify-between"><span className="text-slate-600">Speicher ({speicherKwh} kWh)</span><span className="font-semibold text-[#071428]">{fmtEuro(r.speicherKosten)}</span></div>}
@@ -224,7 +224,7 @@ function PVRechner() {
             style={{ background: "linear-gradient(135deg, #f5a800, #d4900a)" }}>
             Kostenloses Angebot anfragen <ArrowRight className="w-4 h-4" />
           </Link>
-          <p className="text-center text-xs text-slate-400 mt-3">Unverbindlich · Vor-Ort-Termin · inkl. Förderberatung</p>
+          <p className="text-center text-xs text-slate-500 mt-3">Unverbindlich · Vor-Ort-Termin · inkl. Förderberatung</p>
         </div>
       </div>
     </div>
@@ -296,17 +296,17 @@ function Foerderrechner() {
     <div>
       {/* Maßnahme wählen */}
       <div className="px-8 pt-6 pb-0">
-        <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Maßnahme wählen</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Maßnahme wählen</p>
         <div className="grid grid-cols-3 gap-3">
           {foerderMassnahmen.map((m, idx) => (
             <button key={m.id} onClick={() => handleMassnahme(idx)}
               className={`p-3 rounded-xl border-2 text-left transition-all ${
                 massnahmeIdx === idx ? "border-[#f5a800] bg-amber-50" : "border-slate-200 hover:border-slate-300 bg-white"
               }`}>
-              <m.icon className={`w-5 h-5 mb-2 ${massnahmeIdx === idx ? "text-[#f5a800]" : "text-slate-400"}`} />
+              <m.icon className={`w-5 h-5 mb-2 ${massnahmeIdx === idx ? "text-[#f5a800]" : "text-slate-500"}`} />
               <div className={`text-xs font-bold ${massnahmeIdx === idx ? "text-[#f5a800]" : "text-[#071428]"}`}>{m.label}</div>
-              {m.beg && <div className="text-[10px] text-slate-400 mt-1">BEG-Förderung</div>}
-              {!m.beg && <div className="text-[10px] text-slate-400 mt-1">0 % MwSt</div>}
+              {m.beg && <div className="text-xs text-slate-500 mt-1">BEG-Förderung</div>}
+              {!m.beg && <div className="text-xs text-slate-500 mt-1">0 % MwSt</div>}
             </button>
           ))}
         </div>
@@ -317,7 +317,7 @@ function Foerderrechner() {
         <div className="px-8 pb-8 space-y-5 lg:border-r border-slate-100">
           <div className="flex items-center gap-3">
             <div className="flex-1 h-px bg-slate-100" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Ihre Angaben</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Ihre Angaben</span>
             <div className="flex-1 h-px bg-slate-100" />
           </div>
 
@@ -335,11 +335,11 @@ function Foerderrechner() {
               onChange={(e) => setInvestition(Number(e.target.value))}
               className="w-full h-2 rounded-full appearance-none cursor-pointer"
               style={{ accentColor: "#f5a800" }} />
-            <div className="flex justify-between text-xs text-slate-400 mt-1">
+            <div className="flex justify-between text-xs text-slate-500 mt-1">
               <span>{fmtEuro(massnahme.minKosten)}</span>
               <span>{fmtEuro(massnahme.maxKosten)}</span>
             </div>
-            <div className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
+            <div className="text-xs text-slate-500 mt-1.5 flex items-center gap-1">
               <Info className="w-3 h-3" />{massnahme.info}
             </div>
           </div>
@@ -360,7 +360,7 @@ function Foerderrechner() {
                     </button>
                   ))}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
+                <div className="text-xs text-slate-500 mt-1.5 flex items-center gap-1">
                   <Info className="w-3 h-3" />
                   Förderhöchstbetrag: {fmtEuro(wohneinheiten === 1 ? 28000 : wohneinheiten === 2 ? 43000 : 58000)} (BEG-Grenze)
                 </div>
@@ -420,7 +420,7 @@ function Foerderrechner() {
 
         {/* Ergebnis */}
         <div className="px-8 pb-8 pt-6">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Ihre Förderung auf einen Blick</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Ihre Förderung auf einen Blick</p>
 
           {foerder.type === "beg" && (
             <>
@@ -436,14 +436,14 @@ function Foerderrechner() {
                   <div className="h-full rounded-full transition-all duration-500"
                     style={{ width: `${((foerder.pct ?? 0) / 70) * 100}%`, background: "linear-gradient(90deg, #f5a800, #ffd700)" }} />
                 </div>
-                <div className="flex justify-between text-[10px] text-slate-500 mt-1">
+                <div className="flex justify-between text-xs text-slate-500 mt-1">
                   <span>0 %</span><span>Maximum: 70 %</span>
                 </div>
               </div>
 
               {/* Aufschlüsselung Boni */}
               <div className="rounded-xl p-4 mb-4" style={{ background: "rgba(7,20,40,0.04)", border: "1px solid rgba(7,20,40,0.07)" }}>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3">Zusammensetzung der Förderung</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Zusammensetzung der Förderung</p>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-slate-600 flex items-center gap-1.5"><CheckCircle className="w-4 h-4 text-green-500" />Grundförderung</span>
@@ -454,14 +454,14 @@ function Foerderrechner() {
                       {foerder.klimaBonus ? <CheckCircle className="w-4 h-4 text-[#f5a800]" /> : <div className="w-4 h-4 rounded-full border-2 border-slate-300" />}
                       Klimageschwindigkeitsbonus
                     </span>
-                    <span className={`font-bold ${foerder.klimaBonus ? "text-[#d4900a]" : "text-slate-400"}`}>+ 16 %</span>
+                    <span className={`font-bold ${foerder.klimaBonus ? "text-[#d4900a]" : "text-slate-500"}`}>+ 16 %</span>
                   </div>
                   <div className={`flex justify-between items-center text-sm ${foerder.einkommensBonus ? "" : "opacity-40"}`}>
                     <span className="text-slate-600 flex items-center gap-1.5">
                       {foerder.einkommensBonus ? <CheckCircle className="w-4 h-4 text-[#f5a800]" /> : <div className="w-4 h-4 rounded-full border-2 border-slate-300" />}
                       Einkommensbonus
                     </span>
-                    <span className={`font-bold ${foerder.einkommensBonus ? "text-[#d4900a]" : "text-slate-400"}`}>+ 30 %</span>
+                    <span className={`font-bold ${foerder.einkommensBonus ? "text-[#d4900a]" : "text-slate-500"}`}>+ 30 %</span>
                   </div>
                   <div className="flex justify-between items-center text-sm pt-2 border-t border-slate-200">
                     <span className="font-bold text-[#071428]">Gesamt</span>
@@ -534,7 +534,7 @@ function Foerderrechner() {
             style={{ background: "linear-gradient(135deg, #f5a800, #d4900a)" }}>
             Förderantrag stellen lassen <ArrowRight className="w-4 h-4" />
           </Link>
-          <p className="text-center text-xs text-slate-400 mt-3">Wir beantragen alle Förderungen für Sie – kostenlos</p>
+          <p className="text-center text-xs text-slate-500 mt-3">Wir beantragen alle Förderungen für Sie – kostenlos</p>
         </div>
       </div>
     </div>
@@ -556,7 +556,7 @@ export default function WirtschaftlichkeitsRechner() {
           </div>
           <div>
             <h3 className="text-lg font-bold text-white">Rechner & Förderung</h3>
-            <p className="text-xs text-slate-400">Richtwerte – individuelle Beratung kostenlos anfragen</p>
+            <p className="text-xs text-slate-300">Richtwerte – individuelle Beratung kostenlos anfragen</p>
           </div>
         </div>
         {/* Tab Bar */}
@@ -568,7 +568,7 @@ export default function WirtschaftlichkeitsRechner() {
               className={`px-5 py-3 text-sm font-bold border-b-2 transition-all ${
                 tab === t
                   ? "border-[#f5a800] text-[#f5a800]"
-                  : "border-transparent text-slate-400 hover:text-slate-300"
+                  : "border-transparent text-slate-300 hover:text-white"
               }`}
             >
               {t === "pv" ? "☀️ PV-Wirtschaftlichkeit" : "🏛️ Förderrechner"}
