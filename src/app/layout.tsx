@@ -109,7 +109,12 @@ const localBusinessSchema = {
       closes: "17:00",
     },
   ],
-  sameAs: [siteConfig.social.instagram, siteConfig.social.youtube],
+  sameAs: [
+    siteConfig.social.instagram,
+    siteConfig.social.youtube,
+    "https://de.trustpilot.com/review/suntec-nova.de",
+    "https://g.page/r/CULhb77Pv6_oEBM",
+  ],
   logo: `${siteConfig.website}/logo.png`,
   image: `${siteConfig.website}/logo.png`,
   knowsAbout: [
