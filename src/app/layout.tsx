@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.website),
+  verification: { other: { "msvalidate.01": "4062838A4039CCB92750E49DBCE25BCE" } },
   title: {
     default: siteConfig.seo.home.title,
     template: "%s | SunTec Nova",
