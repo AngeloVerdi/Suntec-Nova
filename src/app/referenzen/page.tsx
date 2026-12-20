@@ -59,9 +59,26 @@ const groups = [
   },
 ];
 
+const gallerySchema = {
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  name: "Projekte von SunTec Nova – Photovoltaik, Wärmepumpen, Elektro",
+  url: `${siteConfig.website}/referenzen`,
+  author: { "@id": siteConfig.website },
+  image: groups.flatMap((g) =>
+    g.items.map(([file, alt]) => ({
+      "@type": "ImageObject",
+      contentUrl: `${siteConfig.website}${P}${file}`,
+      caption: `${alt} – SunTec Nova`,
+      creator: { "@id": siteConfig.website },
+    })),
+  ),
+};
+
 export default function ReferenzenPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema) }} />
       <section
         className="relative pt-32 pb-20 overflow-hidden"
         style={{ background: "linear-gradient(135deg, #071428 0%, #0e2244 60%, #172e5e 100%)" }}
