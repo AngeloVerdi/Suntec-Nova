@@ -20,6 +20,7 @@ import CTAButton from "@/components/ui/CTAButton";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FoerderSection from "@/components/sections/FoerderSection";
 import { siteConfig } from "@/config/site";
+import { heatPumpBrands } from "@/config/brands";
 
 export const metadata: Metadata = {
   title: siteConfig.seo.waermepumpe.title,
@@ -246,7 +247,7 @@ export default function WaermepumpePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#071428]/75 via-[#071428]/30 to-transparent" />
           <div className="absolute inset-0 flex items-center px-8 sm:px-16">
             <div>
-              <p className="text-white/70 text-sm font-semibold uppercase tracking-widest mb-2">Hersteller, die wir u. a. verbauen</p>
+              <p className="text-white/70 text-sm font-semibold uppercase tracking-widest mb-2">Zum Beispiel – freie Herstellerwahl</p>
               <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
                 Bosch Wärmepumpen –<br />
                 <span style={{ color: "#f5a800" }}>Top-Qualität für Ihr Zuhause.</span>
@@ -341,6 +342,50 @@ export default function WaermepumpePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── HERSTELLER ───────────────────────────────────── */}
+      <section className="py-20 bg-[#f8fafc]" aria-labelledby="wp-hersteller">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "#d4900a" }}>Herstellerunabhängig</p>
+            <h2 id="wp-hersteller" className="text-3xl md:text-4xl font-bold text-[#071428] mb-5">
+              Freie Herstellerwahl – Ihre Wünsche stehen im Mittelpunkt
+            </h2>
+            <p className="text-slate-700 leading-relaxed mb-3">
+              Die SunTec Nova GmbH arbeitet herstellerunabhängig. Wir können Wärmepumpen aller auf dem
+              deutschen Markt verfügbaren Hersteller anbieten und auf Kundenwunsch mit entsprechenden
+              Herstellern und Lieferanten zusammenarbeiten.
+            </p>
+            <p className="text-slate-700 leading-relaxed mb-3">
+              Sie entscheiden, welchen Hersteller Sie bevorzugen. Gerne beraten wir Sie auch bei der Auswahl
+              der passenden Wärmepumpe für Ihre Immobilie, Ihren Energiebedarf und Ihr Budget.
+            </p>
+            <p className="text-slate-700 leading-relaxed">
+              Wir begleiten Sie von der Beratung und Planung über die Unterstützung bei Fördermitteln bis zur
+              fachgerechten Installation und Inbetriebnahme.
+            </p>
+          </div>
+          <ul className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
+            {heatPumpBrands.map((b) => (
+              <li
+                key={b.name}
+                className="h-14 sm:h-20 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center px-2 sm:px-3"
+              >
+                {b.logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={b.logo} alt={`${b.name} Wärmepumpe`} loading="lazy" className="max-h-8 sm:max-h-12 max-w-full w-auto object-contain" />
+                ) : (
+                  <span className="text-center text-xs sm:text-base font-semibold text-slate-800 leading-tight">{b.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-slate-600 mt-6">
+            Die aufgeführten Marken sind Beispiele und keine Einschränkung unseres Angebots. Es handelt sich nicht
+            um offizielle Herstellerpartnerschaften; die Verfügbarkeit richtet sich nach Hersteller und Lieferant.
+          </p>
         </div>
       </section>
 
