@@ -153,6 +153,11 @@ export const siteConfig = {
 
   faqItems: [
     {
+      question: "Welche Wärmepumpen-Hersteller bietet SunTec Nova an?",
+      answer:
+        "Wir arbeiten herstellerunabhängig und können Wärmepumpen aller auf dem deutschen Markt verfügbaren Hersteller anbieten – zum Beispiel Vaillant, Viessmann, Bosch, Buderus, Stiebel Eltron, WOLF, alpha innotec, Daikin, Panasonic, Mitsubishi Electric, Samsung, LG, NIBE oder Roth. Sie entscheiden, welchen Hersteller Sie bevorzugen; gerne beraten wir Sie bei der Auswahl passend zu Immobilie, Energiebedarf und Budget.",
+    },
+    {
       question: "Was kostet eine Wärmepumpe?",
       answer:
         "Die Gesamtkosten für eine Wärmepumpe liegen je nach Typ und Gebäudegröße typischerweise zwischen 15.000 und 35.000 Euro. Durch staatliche Förderung (BEG) erhalten Sie aktuell bis zu 70 % der förderfähigen Kosten als Zuschuss. Netto investieren viele Eigentümer damit deutlich weniger als erwartet. Wir erstellen Ihnen eine konkrete Kostenschätzung – kostenlos und unverbindlich.",
@@ -293,9 +298,9 @@ export const siteConfig = {
     waermepumpe: {
       title: "Wärmepumpe Hanau & Rhein-Main – Installation",
       description:
-        "Wärmepumpe in Hanau, Offenbach, Aschaffenburg und im Main-Kinzig-Kreis: herstellerunabhängige Beratung, Planung und Installation. ☎ 0152 06066696",
+        "Wärmepumpe in Hanau & Rhein-Main: herstellerunabhängig – z. B. Vaillant, Viessmann, Bosch, Buderus, Stiebel Eltron, Daikin. Beratung, Förderung, Installation.",
       keywords:
-        "Wärmepumpe Hanau, Wärmepumpe Main-Kinzig-Kreis, Wärmepumpe Aschaffenburg, Wärmepumpe Rhein-Main, BEG Förderung",
+        "Wärmepumpe Hanau, Wärmepumpe Main-Kinzig-Kreis, Wärmepumpe Aschaffenburg, Wärmepumpe Rhein-Main, BEG Förderung, Vaillant Wärmepumpe Hanau, Viessmann Wärmepumpe, Bosch Wärmepumpe, Buderus Wärmepumpe, Stiebel Eltron Wärmepumpe, Daikin Wärmepumpe, Wärmepumpe herstellerunabhängig",
     },
     photovoltaik: {
       title: "Photovoltaik Hanau & Rhein-Main – mit Speicher",

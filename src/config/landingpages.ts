@@ -250,7 +250,7 @@ export const landingPages: LandingPage[] = [
     ],
     sectionTitle: "Der Weg zu Ihrer Wärmepumpe",
     sectionText: [
-      "Am Anfang steht die Frage, ob Ihr Gebäude für eine Wärmepumpe geeignet ist. Wir schauen uns Heizkörper, Dämmung und Verbrauch an und planen die passende Anlage – herstellerunabhängig, zum Beispiel mit Wärmepumpen von Bosch oder Roth.",
+      "Am Anfang steht die Frage, ob Ihr Gebäude für eine Wärmepumpe geeignet ist. Wir schauen uns Heizkörper, Dämmung und Verbrauch an und planen die passende Anlage – herstellerunabhängig, zum Beispiel mit Wärmepumpen von Bosch, Viessmann, Vaillant, Buderus, Stiebel Eltron, Daikin oder Roth – oder jedem anderen Hersteller Ihrer Wahl.",
       "Wichtig für die Förderung: Der Antrag muss in der Regel gestellt werden, bevor die Arbeiten beginnen. Unsere Energieberatung begleitet Sie dabei.",
     ],
     faq: [
@@ -755,7 +755,7 @@ export const landingPages: LandingPage[] = [
       "Photovoltaikmodule: AIKO, BAUER Solar, LONGi, Jinko Solar, Trina Solar, JA Solar, Canadian Solar, Qcells, REC, Astronergy, Risen Energy, Meyer Burger, Maxeon und DMEGC Solar.",
       "Wechselrichter: GoodWe, Huawei, Sungrow, Fronius, SMA, SolarEdge, KOSTAL, Deye, SolaX, Fox ESS, Growatt, Enphase und Hoymiles.",
       "Stromspeicher: BYD, GoodWe, Huawei, Sungrow, AlphaESS, sonnen, Tesla, Pylontech, SolaX, Fox ESS und Sigenergy.",
-      "Wärmepumpen: Bosch und Roth. Wallboxen und Ladeinfrastruktur: KEBA sowie weitere marktübliche Hersteller.",
+      "Wärmepumpen: Roth, Vaillant, Viessmann, Bosch, Buderus, Stiebel Eltron, WOLF, Weishaupt, alpha innotec, NOVELAN, WATERKOTTE, Kermi, Brötje, tecalor, REMKO, Solvis, Dimplex, Daikin, Panasonic, Mitsubishi Electric, Samsung, LG, NIBE, iDM, OCHSNER, LAMBDA, Heliotherm, Hoval, ELCO, Midea, Toshiba und Hitachi. Wallboxen und Ladeinfrastruktur: KEBA sowie weitere marktübliche Hersteller.",
       "Die konkrete Produktverfügbarkeit richtet sich nach unseren Lieferanten. Die genannten Marken sind Beispiele für Produkte, die wir beziehen und installieren können – keine offiziellen Partnerschaften.",
     ],
     localTitle: "Wie wir die passende Technik auswählen",
