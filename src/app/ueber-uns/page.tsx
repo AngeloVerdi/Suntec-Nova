@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import SectionHeading from "@/components/ui/SectionHeading";
-import PartnersSection from "@/components/sections/PartnersSection";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -40,7 +39,7 @@ const values = [
     icon: Award,
     title: "Qualität",
     description:
-      "Wir arbeiten ausschließlich mit Produkten und Partnern, hinter denen wir stehen – Viessmann, Huawei, AlphaESS, Luxor Solar und mehr. Keine Kompromisse bei Sicherheit, Leistung und Langlebigkeit.",
+      "Wir arbeiten ausschließlich mit Produkten und Partnern, hinter denen wir stehen – herstellerunabhängig ausgewählt, passend zu Ihren Wünschen und Ihrem Budget. Keine Kompromisse bei Sicherheit, Leistung und Langlebigkeit.",
   },
   {
     icon: MapPin,
@@ -71,9 +70,8 @@ const values = [
 const milestones = [
   { year: "2024", event: "Gründung der SunTec Nova GmbH in Hanau (HRB 99910, Amtsgericht Hanau) durch Angelov Ivan Iliev" },
   { year: "2024", event: "Erste Photovoltaik- und Wärmepumpen-Projekte im Rhein-Main-Gebiet erfolgreich abgeschlossen" },
-  { year: "2024", event: "Partnerschaft mit führenden Marken: Viessmann, Huawei, AlphaESS und Luxor Solar" },
-  { year: "2025", event: "Stetiges Wachstum – Erweiterung des Teams und des Einsatzgebiets im Rhein-Main-Gebiet" },
-  { year: "2025", event: "Spezialisierung auf die Kombination PV + Wärmepumpe als Komplettlösung aus einer Hand" },
+  { year: "Heute", event: "Eigenes Team aus Elektrikern, Heizungsbauern, Monteuren und Energieberatung" },
+  { year: "Heute", event: "Komplettservice aus einer Hand für Photovoltaik, Wärmepumpe, Speicher, Wallbox und Elektro – herstellerunabhängig, für Privat- und Gewerbekunden" },
 ];
 
 export default function UeberUnsPage() {
@@ -163,14 +161,14 @@ export default function UeberUnsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[
                 { value: siteConfig.foundedYear, label: "Gründungsjahr", sub: "Hanau" },
-                { value: siteConfig.projectsCompleted + "+", label: "Projekte", sub: "erfolgreich abgeschlossen" },
-                { value: siteConfig.yearsExperience + " J.", label: "Erfahrung", sub: "in der Solarbranche" },
-                { value: siteConfig.employeeCount + "+", label: "Fachleute", sub: "im Team" },
+                { value: "Zahlreiche", label: "Projekte", sub: "erfolgreich abgeschlossen" },
+                { value: "Eigenes", label: "Fachteam", sub: "Elektro, Heizung, Montage" },
+                { value: "Persönlich", label: "Ein Ansprechpartner", sub: "von Beratung bis Abnahme" },
               ].map((stat, i) => (
                 <div key={i} className="rounded-2xl p-5 border border-slate-100 bg-[#f8fafc] text-center">
                   <div className="text-2xl font-black text-[#071428] mb-0.5">{stat.value}</div>
                   <div className="text-xs font-semibold text-slate-600">{stat.label}</div>
-                  <div className="text-[10px] text-slate-400">{stat.sub}</div>
+                  <div className="text-xs text-slate-500">{stat.sub}</div>
                 </div>
               ))}
             </div>
@@ -178,7 +176,7 @@ export default function UeberUnsPage() {
               className="rounded-2xl p-5"
               style={{ background: "linear-gradient(135deg, #071428, #0e2244)" }}
             >
-              <h3 className="text-sm font-bold text-white mb-3">Zertifizierungen</h3>
+              <h3 className="text-sm font-bold text-white mb-3">Das zeichnet uns aus</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {siteConfig.certifications.map((cert) => (
                   <div key={cert} className="flex items-center gap-2">
@@ -253,7 +251,6 @@ export default function UeberUnsPage() {
       </section>
 
       {/* ─── PARTNER ──────────────────────────────────────── */}
-      <PartnersSection />
 
       {/* ─── REGION ───────────────────────────────────────── */}
       <section className="py-20 bg-white">
