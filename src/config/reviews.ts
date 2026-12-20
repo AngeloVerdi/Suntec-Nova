@@ -14,6 +14,10 @@ export const reviews = {
   trustpilot: {
     // Auf true setzen, sobald das Trustpilot-Profil aktiviert und öffentlich ist.
     profileLive: true,
+    // Aus dem Trustpilot-Business-Konto (Integrationen > TrustBox). Leer = kein Widget.
+    businessUnitId: "",
+    widgetTemplateId: "56278e9abfbbba0bdcd568bc", // Review Collector (kostenlos)
+    widgetToken: "",
     profileUrl: "https://de.trustpilot.com/review/suntec-nova.de",
     writeUrl: "https://de.trustpilot.com/evaluate/suntec-nova.de",
   },
