@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ConditionalLayout from "@/components/layout/ConditionalLayout";
+import ConsentAnalytics from "@/components/analytics/ConsentAnalytics";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.website),
   title: {
     default: siteConfig.seo.home.title,
-    template: `%s | ${siteConfig.companyName}`,
+    template: "%s | SunTec Nova",
   },
   description: siteConfig.seo.home.description,
   keywords: siteConfig.seo.home.keywords,
@@ -40,6 +41,7 @@ const localBusinessSchema = {
   "@id": siteConfig.website,
   name: siteConfig.companyName,
   description: siteConfig.tagline,
+  slogan: "Komplettservice aus einer Hand – von der ersten Beratung bis zur fertigen Anlage",
   url: siteConfig.website,
   telephone: siteConfig.phone,
   email: siteConfig.email,
@@ -68,7 +70,20 @@ const localBusinessSchema = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Photovoltaik Installation" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wärmepumpe Installation" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Energieberatung" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Batteriespeicher" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Stromspeicher / Batteriespeicher" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wallbox Installation" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Elektroinstallation und Zählerschrank" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Notstrom und Ersatzstrom" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Smart Home" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Kostenlose Erstberatung" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Planung und Angebotserstellung" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Unterstützung bei Förderanträgen" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Anmeldung beim Netzbetreiber" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Inbetriebnahme und Abnahme" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Kundenbetreuung nach der Installation" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Wartung und Reinigung von PV-Anlagen" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Photovoltaik und Energiekonzepte für Gewerbe" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Zählerschrankmodernisierung" } },
     ],
   },
   priceRange: "€€€",
@@ -80,7 +95,20 @@ const localBusinessSchema = {
       closes: "17:00",
     },
   ],
-  sameAs: [siteConfig.website],
+  sameAs: [
+    siteConfig.social.facebook,
+    siteConfig.social.instagram,
+    siteConfig.social.youtube,
+  ],
+  logo: `${siteConfig.website}/logo.png`,
+  image: `${siteConfig.website}/logo.png`,
+  knowsAbout: [
+    "Photovoltaik", "Wärmepumpe", "Stromspeicher", "Wallbox", "Elektroinstallation", "Notstrom",
+    "Photovoltaik für Gewerbe", "Energiekonzepte", "Ladeinfrastruktur",
+    "AIKO", "BAUER Solar", "LONGi", "Jinko Solar", "Trina Solar", "JA Solar", "Canadian Solar", "Qcells", "REC",
+    "GoodWe", "Huawei", "Sungrow", "Fronius", "SMA", "SolarEdge", "KOSTAL", "Enphase",
+    "BYD", "AlphaESS", "sonnen", "Tesla", "Pylontech", "Bosch", "Roth", "KEBA",
+  ],
 };
 
 export default function RootLayout({
@@ -98,6 +126,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col antialiased">
         <ConditionalLayout>{children}</ConditionalLayout>
+        <ConsentAnalytics />
       </body>
     </html>
   );

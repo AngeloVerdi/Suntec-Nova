@@ -13,13 +13,16 @@ import {
   MapPin,
   Phone,
   Wrench,
+  BadgeCheck,
+  Handshake,
+  PiggyBank,
+  Layers,
 } from "lucide-react";
 import FAQ from "@/components/sections/FAQ";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import RegionSection from "@/components/sections/RegionSection";
 import FoerderSection from "@/components/sections/FoerderSection";
 import ContactForm from "@/components/sections/ContactForm";
-import PartnersSection from "@/components/sections/PartnersSection";
 import CTAButton from "@/components/ui/CTAButton";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
@@ -77,15 +80,15 @@ const services = [
       "Regelmäßige Wartung und professionelle Reinigung sichern die volle Leistungsfähigkeit Ihrer PV-Anlage. Wir bieten Wartungsverträge und Einzeleinsätze.",
     href: "/wartung",
     cta: "Wartung anfragen",
-    highlights: ["Für alle Marken", "Wartungsvertrag möglich", "Ertragssteigerung bis 30 %"],
+    highlights: ["Für alle Marken", "Wartungsvertrag möglich", "Mehr Ertrag durch saubere Module"],
   },
 ];
 
 const trustStats = [
-  { value: "VIELE", label: "erfolgreich abgeschlossene Projekte" },
-  { value: siteConfig.yearsExperience + " Jahre", label: "Erfahrung in der Region" },
-  { value: "70 %", label: "max. BEG-Förderung Wärmepumpe" },
-  { value: "4,9 / 5", label: "Kundenzufriedenheit" },
+  { icon: BadgeCheck, title: "Zahlreiche erfolgreich abgeschlossene Projekte", text: "Photovoltaik, Wärmepumpen, Speicher und Elektro im Rhein-Main-Gebiet." },
+  { icon: Handshake, title: "Ein persönlicher Ansprechpartner", text: "Von der ersten Beratung bis zur fertigen Anlage begleiten wir Sie persönlich und zuverlässig." },
+  { icon: PiggyBank, title: "Bis zu 70 % Förderung", text: "Für Wärmepumpen (BEG) – unsere Energieberatung kümmert sich um die Anträge." },
+  { icon: Layers, title: "Herstellerunabhängig", text: "Freie Markenwahl – passend zu Ihren Wünschen und Ihrem Budget." },
 ];
 
 const whyUs = [
@@ -103,9 +106,9 @@ const whyUs = [
   },
   {
     icon: Award,
-    title: "Zertifizierte Qualität",
+    title: "Eigenes Fachteam",
     description:
-      "VDE-zertifiziert, SHK-Fachbetrieb, BAFA-anerkannt. Keine Kompromisse bei Sicherheit und Qualität.",
+      "Eigene Elektriker, eigene Heizungsbauer, eigene Monteure und eigene Energieberatung – keine wechselnden Subunternehmer.",
   },
   {
     icon: Users,
@@ -132,8 +135,10 @@ export default function HomePage() {
           muted
           loop
           playsInline
+          preload="metadata"
+          poster="/images/hero-video-poster.jpg"
         >
-          <source src="/images/video-hero.mov" type="video/mp4" />
+          <source src="/images/hero-video.mp4" type="video/mp4" />
         </video>
         {/* Dunkler Overlay damit Text lesbar bleibt */}
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(7,20,40,0.88) 0%, rgba(14,34,68,0.80) 60%, rgba(23,46,94,0.60) 100%)" }} />
@@ -162,8 +167,8 @@ export default function HomePage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8 max-w-2xl">
-              SunTec Nova ist Ihr Partner für nachhaltige Energie – mit Erfahrung
-              und Qualität bei der Installation von Solaranlagen im Rhein-Main-Gebiet.
+              Photovoltaik, Wärmepumpe, Speicher und Wallbox im Komplettservice –
+              mit eigenem Fachteam, herstellerunabhängig, im ganzen Rhein-Main-Gebiet.
             </p>
 
             <div className="flex flex-wrap gap-4 mb-12">
@@ -180,7 +185,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {["Kostenlose Beratung", "Keine Wartezeit", "Vor Ort im Rhein-Main-Gebiet", "Zertifizierter Fachbetrieb"].map(
+              {["Kostenlose Beratung", "Montage in max. 2 Wochen", "Herstellerunabhängig", "Eigenes Fachteam"].map(
                 (item) => (
                   <div key={item} className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 shrink-0" style={{ color: "#f5a800" }} />
@@ -196,13 +201,19 @@ export default function HomePage() {
       {/* ─── TRUST BAR ───────────────────────────────────── */}
       <section className="py-12 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {trustStats.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl font-black mb-1" style={{ color: "#f5a800" }}>
-                  {stat.value}
+              <div key={i} className="flex gap-4 items-start rounded-2xl border border-slate-100 bg-[#f8fafc] p-5">
+                <div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                  style={{ background: "rgba(245,168,0,0.12)" }}
+                >
+                  <stat.icon className="w-6 h-6" style={{ color: "#d4900a" }} aria-hidden="true" />
                 </div>
-                <div className="text-sm text-slate-500">{stat.label}</div>
+                <div>
+                  <h3 className="text-base font-bold text-[#071428] leading-snug mb-1">{stat.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{stat.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -241,7 +252,7 @@ export default function HomePage() {
                 >
                   <service.icon className="w-6 h-6" style={{ color: "#f5a800" }} />
                 </div>
-                <div className={`text-xs font-semibold mb-1 ${service.featured ? "text-slate-400" : "text-slate-500"}`}>
+                <div className={`text-xs font-semibold mb-1 ${service.featured ? "text-slate-300" : "text-slate-600"}`}>
                   {service.subtitle}
                 </div>
                 <h3 className={`text-xl font-bold mb-3 ${service.featured ? "text-white" : "text-[#071428]"}`}>
@@ -288,7 +299,7 @@ export default function HomePage() {
               </h2>
               <p className="text-slate-600 leading-relaxed mb-8">
                 Wir sind kein Callcenter und kein Discounter. Wir sind ein
-                etablierter Fachbetrieb aus der Region, der Ihnen ehrlich sagt,
+                Fachbetrieb aus Hanau, der Ihnen ehrlich sagt,
                 was technisch und wirtschaftlich für Sie Sinn ergibt.
               </p>
               <div className="space-y-5">
@@ -326,12 +337,12 @@ export default function HomePage() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="rounded-2xl p-6 bg-[#f8fafc] border border-slate-100 text-center">
-                  <div className="text-3xl font-black text-[#071428] mb-1">{siteConfig.projectsCompleted}+</div>
-                  <div className="text-xs text-slate-500">Projekte umgesetzt</div>
+                  <div className="text-xl font-black text-[#071428] mb-1">Zahlreiche</div>
+                  <div className="text-xs text-slate-500">erfolgreich abgeschlossene Projekte</div>
                 </div>
                 <div className="rounded-2xl p-6 bg-[#f8fafc] border border-slate-100 text-center">
-                  <div className="text-3xl font-black text-[#071428] mb-1">{siteConfig.yearsExperience}</div>
-                  <div className="text-xs text-slate-500">Jahre Erfahrung</div>
+                  <div className="text-xl font-black text-[#071428] mb-1">Privat & Gewerbe</div>
+                  <div className="text-xs text-slate-500">individuelle Energiekonzepte</div>
                 </div>
               </div>
               <div
@@ -339,9 +350,9 @@ export default function HomePage() {
                 style={{ borderColor: "#f5a800", background: "rgba(245,168,0,0.05)" }}
               >
                 <p className="text-sm font-medium text-[#071428] mb-2">
-                  „Persönlicher Ansprechpartner von Anfang bis Ende."
+                  Ein persönlicher Ansprechpartner von Anfang bis Ende
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm text-slate-600">
                   Kein Projektmanager-Wirrwarr, kein Callcenter. Sie haben
                   immer einen direkten Draht zu Ihrem Berater.
                 </p>
@@ -361,7 +372,6 @@ export default function HomePage() {
       <RegionSection />
 
       {/* ─── PARTNERS ─────────────────────────────────────── */}
-      <PartnersSection />
 
       {/* ─── FAQ ──────────────────────────────────────────── */}
       <FAQ items={siteConfig.faqItems} />
@@ -406,21 +416,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ─── GEWERBE & HERSTELLER ─────────────────────────── */}
+      <section className="py-16 bg-[#f8fafc]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-6">
+          <div className="rounded-2xl p-8 text-white" style={{ background: "linear-gradient(135deg, #071428, #0e2244)" }}>
+            <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "#f5a800" }}>Privat- und Gewerbekunden</p>
+            <h2 className="text-2xl font-bold mb-3">Energiekonzepte für Gewerbe und Industrie</h2>
+            <p className="text-slate-300 text-sm leading-relaxed mb-6">
+              Für Hallen, Logistik, Handel, Gastronomie, Hotels, Autohäuser, Pflegeheime,
+              Schulen, Kitas, Hausverwaltungen und öffentliche Einrichtungen: Photovoltaik,
+              Stromspeicher, Wärmepumpe und Ladeinfrastruktur für niedrigere Energiekosten.
+            </p>
+            <CTAButton href="/photovoltaik-gewerbe" arrow>Photovoltaik für Gewerbe</CTAButton>
+          </div>
+          <div className="rounded-2xl p-8 bg-white border border-slate-100">
+            <p className="text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "#f5a800" }}>Herstellerunabhängig</p>
+            <h2 className="text-2xl font-bold text-[#071428] mb-3">Freie Herstellerwahl – passend zu Wunsch und Budget</h2>
+            <p className="text-slate-600 text-sm leading-relaxed mb-6">
+              Module z. B. von AIKO, LONGi, Jinko Solar, Trina Solar oder Meyer Burger,
+              Wechselrichter von Huawei, SMA, Fronius oder Sungrow, Speicher von BYD,
+              sonnen oder Tesla, Wärmepumpen von Bosch und Roth.
+            </p>
+            <CTAButton href="/hersteller" arrow>Alle Hersteller ansehen</CTAButton>
+          </div>
+        </div>
+      </section>
+
       {/* ─── REFERENZEN TEASER ────────────────────────────── */}
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-6 rounded-2xl border border-slate-100 bg-[#f8fafc]">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Referenzen</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Referenzen</p>
               <h3 className="text-lg font-bold text-[#071428]">
-                Über {siteConfig.projectsCompleted} erfolgreiche Projekte im Rhein-Main-Gebiet
+                Zahlreiche erfolgreich abgeschlossene Projekte im Rhein-Main-Gebiet
               </h3>
               <p className="text-sm text-slate-600 mt-1">
                 Sehen Sie, was für andere Hauseigentümer in Ihrer Region möglich war.
               </p>
             </div>
             <CTAButton href="/referenzen" arrow className="shrink-0">
-              Referenzen ansehen
+              Projekte ansehen
             </CTAButton>
           </div>
         </div>
