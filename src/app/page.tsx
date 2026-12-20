@@ -1,3 +1,4 @@
+import CustomerReviews from "@/components/sections/CustomerReviews";
 import Link from "next/link";
 import {
   Sun,
@@ -361,6 +362,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ─── KUNDENBEWERTUNGEN ────────────────────────────── */}
+      <CustomerReviews />
 
       {/* ─── PROCESS ──────────────────────────────────────── */}
       <ProcessSteps />
