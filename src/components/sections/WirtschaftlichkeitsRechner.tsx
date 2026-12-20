@@ -171,7 +171,7 @@ function PVRechner() {
           ))}
 
           <div className="text-xs text-slate-400 bg-slate-50 rounded-xl p-3">
-            📍 Region Hessen · Einspeisevergütung 8,11 ct/kWh (EEG 2024) · Richtwerte
+            📍 Region Hessen · Einspeisevergütung 7,70 ct/kWh (bis 10 kWp, ab 08/2026) · Richtwerte
           </div>
         </div>
 
@@ -264,12 +264,12 @@ function Foerderrechner() {
     }
 
     // BEG Wärmepumpe
-    const maxFoerderbar = wohneinheiten === 1 ? 30000 : wohneinheiten === 2 ? 45000 : 60000;
+    const maxFoerderbar = wohneinheiten === 1 ? 28000 : wohneinheiten === 2 ? 43000 : 58000;
     const foerderbar = Math.min(investition, maxFoerderbar);
 
     let pct = 30; // Grundförderung immer
-    if (klimaBonus) pct += 20;      // Klimageschwindigkeitsbonus
-    if (einkommensBonus) pct += 30; // Einkommensbonus
+    if (klimaBonus) pct += 16;      // Klimageschwindigkeitsbonus
+    if (einkommensBonus) pct += 30; // gestaffelt 10–40 %, hier mittlerer Wert // Einkommensbonus
     pct = Math.min(pct, 70);        // Maximal 70 %
 
     const zuschuss = Math.round(foerderbar * (pct / 100));
@@ -362,7 +362,7 @@ function Foerderrechner() {
                 </div>
                 <div className="text-[11px] text-slate-400 mt-1.5 flex items-center gap-1">
                   <Info className="w-3 h-3" />
-                  Förderhöchstbetrag: {fmtEuro(wohneinheiten === 1 ? 30000 : wohneinheiten === 2 ? 45000 : 60000)} (BEG-Grenze)
+                  Förderhöchstbetrag: {fmtEuro(wohneinheiten === 1 ? 28000 : wohneinheiten === 2 ? 43000 : 58000)} (BEG-Grenze)
                 </div>
               </div>
 
@@ -386,7 +386,7 @@ function Foerderrechner() {
                     {klimaBonus && <CheckCircle className="w-3.5 h-3.5 text-white" />}
                   </div>
                   <div>
-                    <div className={`text-sm font-bold ${klimaBonus ? "text-[#d4900a]" : "text-[#071428]"}`}>Klimageschwindigkeitsbonus +20 %</div>
+                    <div className={`text-sm font-bold ${klimaBonus ? "text-[#d4900a]" : "text-[#071428]"}`}>Klimageschwindigkeitsbonus +16 %</div>
                     <div className="text-xs text-slate-500 mt-0.5">Sie ersetzen eine alte Öl-, Gas-, Kohle- oder Nachtspeicherheizung (≥ 20 Jahre alt oder defekt)</div>
                   </div>
                 </label>
@@ -398,8 +398,8 @@ function Foerderrechner() {
                     {einkommensBonus && <CheckCircle className="w-3.5 h-3.5 text-white" />}
                   </div>
                   <div>
-                    <div className={`text-sm font-bold ${einkommensBonus ? "text-[#d4900a]" : "text-[#071428]"}`}>Einkommensbonus +30 %</div>
-                    <div className="text-xs text-slate-500 mt-0.5">Haushaltseinkommen ≤ 40.000 € / Jahr (zu versteuerndes Einkommen)</div>
+                    <div className={`text-sm font-bold ${einkommensBonus ? "text-[#d4900a]" : "text-[#071428]"}`}>Einkommensbonus (gestaffelt, z. B. +30 %)</div>
+                    <div className="text-xs text-slate-500 mt-0.5">Zu versteuerndes Haushaltseinkommen 30.001–40.000 € (bis 30.000 €: 40 %)</div>
                   </div>
                 </label>
               </div>
@@ -411,7 +411,7 @@ function Foerderrechner() {
               <div className="font-bold mb-1">ℹ️ PV-Förderung in Deutschland</div>
               <div className="text-xs text-blue-700 space-y-1">
                 <div>✔ 0 % Mehrwertsteuer seit Jan. 2023 (§ 12 Abs. 3 UStG)</div>
-                <div>✔ Einspeisevergütung nach EEG 2024 (8,11 ct/kWh)</div>
+                <div>✔ Einspeisevergütung nach EEG (7,70 ct/kWh bis 10 kWp)</div>
                 <div>✔ KfW 270 Kredit zu günstigen Konditionen</div>
               </div>
             </div>
@@ -454,7 +454,7 @@ function Foerderrechner() {
                       {foerder.klimaBonus ? <CheckCircle className="w-4 h-4 text-[#f5a800]" /> : <div className="w-4 h-4 rounded-full border-2 border-slate-300" />}
                       Klimageschwindigkeitsbonus
                     </span>
-                    <span className={`font-bold ${foerder.klimaBonus ? "text-[#d4900a]" : "text-slate-400"}`}>+ 20 %</span>
+                    <span className={`font-bold ${foerder.klimaBonus ? "text-[#d4900a]" : "text-slate-400"}`}>+ 16 %</span>
                   </div>
                   <div className={`flex justify-between items-center text-sm ${foerder.einkommensBonus ? "" : "opacity-40"}`}>
                     <span className="text-slate-600 flex items-center gap-1.5">
@@ -475,7 +475,7 @@ function Foerderrechner() {
                 {[
                   { label: "Investition gesamt", val: fmtEuro(investition), bold: false },
                   { label: `Förderfähige Kosten (max. ${fmtEuro(foerder.maxFoerderbar ?? 0)})`, val: fmtEuro(foerder.foerderbar ?? 0), bold: false },
-                  { label: `BAFA-Zuschuss (${foerder.pct ?? 0} %)`, val: `− ${fmtEuro(foerder.zuschuss ?? 0)}`, color: "#16a34a", bold: true },
+                  { label: `KfW-Zuschuss (${foerder.pct ?? 0} %)`, val: `− ${fmtEuro(foerder.zuschuss ?? 0)}`, color: "#16a34a", bold: true },
                   { label: "Ihr Eigenanteil", val: fmtEuro(foerder.eigenanteil ?? 0), color: "#071428", bold: true },
                 ].map((row) => (
                   <div key={row.label} className={`flex justify-between items-center py-2 ${row.bold ? "border-t border-slate-200" : "border-b border-slate-100"}`}>
@@ -524,7 +524,7 @@ function Foerderrechner() {
               </div>
               <div className="p-3 rounded-xl mb-4 text-xs text-slate-600"
                 style={{ background: "rgba(245,168,0,0.08)", border: "1px solid rgba(245,168,0,0.2)" }}>
-                <strong>Zusätzlich:</strong> Einspeisevergütung 8,11 ct/kWh (EEG 2024) + KfW 270 Kredit möglich. Den genauen Wirtschaftlichkeitsrechner finden Sie im Tab „PV-Rechner".
+                <strong>Zusätzlich:</strong> Einspeisevergütung 7,70 ct/kWh (bis 10 kWp, ab 08/2026) + KfW 270 Kredit möglich. Den genauen Wirtschaftlichkeitsrechner finden Sie im Tab „PV-Rechner".
               </div>
             </>
           )}

@@ -33,7 +33,7 @@ export default function FoerderSection() {
         <SectionHeading
           label="Förderung & Wirtschaftlichkeit"
           title="Staatliche Förderung smart nutzen"
-          subtitle="Der Staat beteiligt sich erheblich an Ihrer Energiewende. Wir kennen die aktuellen Programme und beantragen die Förderung für Sie."
+          subtitle="Der Staat beteiligt sich erheblich an Ihrer Energiewende. Wir zeigen Ihnen die passenden Programme und kümmern uns mit unserer eigenen Energieberatung um Ihre Förderanträge."
         />
         <div className="grid md:grid-cols-3 gap-6 mb-10">
           {foerderItems.map((item, i) => (

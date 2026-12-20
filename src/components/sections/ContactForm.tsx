@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/components/analytics/ConsentAnalytics";
 
 import { useState } from "react";
 import { Send, CheckCircle, Phone, Mail, Clock } from "lucide-react";
@@ -63,6 +64,7 @@ export default function ContactForm() {
         body: JSON.stringify(formData),
       });
       if (res.ok) {
+        trackEvent("generate_lead", { form: "kontakt", interest: formData.interest });
         setSubmitted(true);
       } else {
         setError(true);

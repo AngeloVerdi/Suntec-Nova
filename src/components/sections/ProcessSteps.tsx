@@ -6,9 +6,9 @@ export default function ProcessSteps() {
     <section className="py-20 bg-[#071428]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          label="So funktioniert es"
-          title="Von der Anfrage bis zur fertigen Anlage"
-          subtitle="Wir begleiten Sie durch jeden Schritt – transparent, persönlich und ohne Überraschungen."
+          label="Komplettservice aus einer Hand"
+          title="Von der ersten Beratung bis zur fertigen Anlage"
+          subtitle="Für Photovoltaik, Wärmepumpen, Stromspeicher, Wallboxen und Elektrotechnik: Mit eigenen Elektrikern, eigenen Heizungsbauern, eigenen Monteuren und eigener Energieberatung – Sie haben einen Ansprechpartner, wir kümmern uns um alles Weitere."
           light
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
