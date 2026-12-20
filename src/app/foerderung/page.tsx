@@ -41,20 +41,20 @@ const beg = [
   },
   {
     bonus: "Klimageschwindigkeits-Bonus",
-    percent: "+ 20 %",
-    condition: "Wenn eine funktionierende Gas- oder Ölheizung vorzeitig ersetzt wird (bis 2028)",
+    percent: "+ 16 %",
+    condition: "Wenn eine funktionierende Öl-, Kohle-, Gasetagen- oder Nachtspeicherheizung oder eine mind. 20 Jahre alte Gas-/Biomasseheizung ersetzt wird (sinkt ab 02/2027)",
     color: "#d4900a",
   },
   {
     bonus: "Einkommens-Bonus",
-    percent: "+ 30 %",
-    condition: "Für Haushalte mit einem zu versteuernden Einkommen bis 40.000 Euro/Jahr",
+    percent: "+ bis 40 %",
+    condition: "Gestaffelt nach zu versteuerndem Haushaltseinkommen (bis 50.000 €, mit Kind bis 60.000 €)",
     color: "#1a6fa8",
   },
   {
-    bonus: "Effizienz-Bonus",
-    percent: "+ 5 %",
-    condition: "Für Wärmepumpen mit natürlichem Kältemittel oder Umweltwärme aus Wasser/Erde",
+    bonus: "Förderfähige Kosten",
+    percent: "28.000 €",
+    condition: "Höchstbetrag für Einfamilienhaus bzw. erste Wohneinheit (sinkt ab 02/2027 schrittweise)",
     color: "#2e7d4f",
   },
 ];
@@ -71,7 +71,7 @@ const pvFoerderung = [
     icon: Banknote,
     title: "Einspeisevergütung",
     description:
-      "Für jede ins Netz eingespeiste Kilowattstunde erhalten Sie die gesetzliche Einspeisevergütung. Aktuell je nach Anlagengröße zwischen 8 und 13 Cent/kWh – für 20 Jahre garantiert.",
+      "Für jede ins Netz eingespeiste Kilowattstunde erhalten Sie die gesetzliche Einspeisevergütung. Für Anlagen mit Inbetriebnahme vom 01.08.2026 bis 31.01.2027 bis 10 kWp: 7,70 ct/kWh bei Teileinspeisung, 12,22 ct/kWh bei Volleinspeisung – für 20 Jahre.",
     tag: "20 Jahre gesetzlich garantiert",
   },
   {
@@ -107,7 +107,7 @@ const processStepsFoerderung = [
     step: "02",
     title: "Bewilligungsbescheid abwarten",
     description:
-      "Nach Antragstellung beim BAFA erhalten Sie in der Regel innerhalb weniger Wochen den Bewilligungsbescheid. Erst dann darf mit dem Bau begonnen werden.",
+      "Den Zuschuss für die Heizung beantragen Sie bei der KfW – mit einem Liefer- oder Leistungsvertrag, der eine Rücktrittsklausel für den Fall der Ablehnung enthält. Nach der Zusage haben Sie 36 Monate Zeit für die Umsetzung.",
   },
   {
     step: "03",
@@ -227,10 +227,10 @@ export default function FoerderungPage() {
                   Maximale Kombination: bis zu 70 %
                 </h3>
                 <p className="text-slate-300 text-sm leading-relaxed">
-                  Grundförderung (30 %) + Klimageschwindigkeits-Bonus (20 %) +
-                  Einkommens-Bonus (30 %) = bis zu 70 % der förderfähigen Kosten.
-                  Das bedeutet: Bei einer Investition von 20.000 Euro bekommen Sie
-                  bis zu 14.000 Euro Zuschuss – und zahlen nur 6.000 Euro selbst.
+                  Grundförderung (30 %) + Klimageschwindigkeitsbonus (derzeit 16 %) +
+                  Einkommensbonus (bis 40 %) – zusammen in der Regel bis zu 70 % der
+                  förderfähigen Kosten (bei niedrigem Einkommen bis 80 %). Stand Dezember 2026;
+                  ab 2027 sinken die Sätze schrittweise – frühzeitig planen lohnt sich.
                 </p>
               </div>
               <div className="shrink-0 text-center">
@@ -251,8 +251,8 @@ export default function FoerderungPage() {
                 Wichtig: Antrag vor Beauftragung stellen
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Der BEG-Antrag muss zwingend vor Beauftragung des Handwerkers
-                beim BAFA gestellt werden. Andernfalls entfällt der Anspruch.
+                Der Förderantrag muss vor Beginn des Vorhabens bei der KfW
+                gestellt werden. Andernfalls entfällt der Anspruch.
                 Wir begleiten Sie durch den gesamten Prozess und erinnern Sie
                 an alle Fristen.
               </p>
@@ -324,21 +324,21 @@ export default function FoerderungPage() {
                 ca. 8 ct
               </div>
               <div className="text-white font-semibold text-sm mb-1">pro kWh Einspeisung</div>
-              <div className="text-slate-400 text-xs">Anlagen ≤ 10 kWp (Überschusseinspeisung)</div>
+              <div className="text-slate-300 text-xs">Anlagen ≤ 10 kWp (Überschusseinspeisung)</div>
             </div>
             <div className="rounded-2xl p-6 border border-white/10 bg-white/5 text-center">
               <div className="text-4xl font-black mb-2" style={{ color: "#f5a800" }}>
                 ca. 12 ct
               </div>
               <div className="text-white font-semibold text-sm mb-1">pro kWh Volleinspeisung</div>
-              <div className="text-slate-400 text-xs">Anlagen ≤ 10 kWp (alles ins Netz)</div>
+              <div className="text-slate-300 text-xs">Anlagen ≤ 10 kWp (alles ins Netz)</div>
             </div>
             <div className="rounded-2xl p-6 border border-white/10 bg-white/5 text-center">
               <div className="text-4xl font-black mb-2" style={{ color: "#f5a800" }}>
                 20 Jahre
               </div>
               <div className="text-white font-semibold text-sm mb-1">Vergütungsgarantie</div>
-              <div className="text-slate-400 text-xs">Gesetzlich fixiert ab Inbetriebnahme</div>
+              <div className="text-slate-300 text-xs">Gesetzlich fixiert ab Inbetriebnahme</div>
             </div>
           </div>
 
@@ -399,10 +399,10 @@ export default function FoerderungPage() {
             <Info className="w-6 h-6 shrink-0" style={{ color: "#f5a800" }} />
             <div className="flex-1">
               <p className="text-white font-semibold mb-1">Rechtliche Grundlage: § 21 EEG 2023</p>
-              <p className="text-slate-400 text-sm leading-relaxed">
+              <p className="text-slate-300 text-sm leading-relaxed">
                 Die Einspeisevergütung ist gesetzlich verankert und gilt für alle Anlagen, die beim
-                Netzbetreiber angemeldet sind. Die angegebenen Sätze (ca. 8 ct/kWh bzw. ca. 12 ct/kWh
-                Volleinspeisung) sind Richtwerte für 2026 – die exakten Sätze hängen vom
+                Netzbetreiber angemeldet sind. Die angegebenen Sätze (7,70 ct/kWh bzw. 12,22 ct/kWh
+                Volleinspeisung bis 10 kWp) gelten für Inbetriebnahmen vom 01.08.2026 bis 31.01.2027 – die exakten Sätze hängen vom
                 Inbetriebnahmedatum ab. Wir ermitteln den aktuellen Tarif für Sie.
               </p>
             </div>
@@ -425,11 +425,11 @@ export default function FoerderungPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {processStepsFoerderung.map((step, i) => (
               <div key={i} className="rounded-2xl p-6 border border-white/10 bg-white/5">
-                <div className="text-5xl font-black mb-4 leading-none" style={{ color: "rgba(245,168,0,0.3)" }}>
-                  {step.step}
-                </div>
-                <h3 className="text-sm font-bold text-white mb-2">{step.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">{step.description}</p>
+                <span className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold mb-4" style={{ background: "#f5a800", color: "#071428" }} aria-hidden="true">
+                  {Number(step.step)}
+                </span>
+                <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
+                <p className="text-sm text-slate-300 leading-relaxed">{step.description}</p>
               </div>
             ))}
           </div>
@@ -438,8 +438,8 @@ export default function FoerderungPage() {
             <FileText className="w-8 h-8 shrink-0" style={{ color: "#f5a800" }} />
             <div className="flex-1">
               <h3 className="text-white font-semibold mb-1">Wir kümmern uns um alles</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Von der Antragsvorbereitung über die Einreichung beim BAFA bis zur
+              <p className="text-slate-300 text-sm leading-relaxed">
+                Von der Antragsvorbereitung über die Einreichung bei der KfW bis zur
                 Verwendungsnachweis-Dokumentation – SunTec Nova begleitet Sie durch
                 den gesamten Förderprozess. Sie unterschreiben, wir kümmern uns.
               </p>
@@ -472,8 +472,8 @@ export default function FoerderungPage() {
                 {[
                   { label: "Investitionskosten gesamt", value: "22.000 €", neutral: true },
                   { label: "Grundförderung (30 %)", value: "− 6.600 €", positive: true },
-                  { label: "Klimageschwindigkeits-Bonus (20 %)", value: "− 4.400 €", positive: true },
-                  { label: "Ihr Eigenanteil", value: "11.000 €", highlight: true },
+                  { label: "Klimageschwindigkeitsbonus (16 %)", value: "− 3.520 €", positive: true },
+                  { label: "Ihr Eigenanteil", value: "11.880 €", highlight: true },
                 ].map((row, i) => (
                   <div
                     key={i}
@@ -492,9 +492,9 @@ export default function FoerderungPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-slate-400">
-                * Beispielrechnung ohne Einkommens-Bonus. Mit Einkommens-Bonus wären es
-                nur ca. 5.000 € Eigenanteil. Individuelle Berechnung auf Anfrage.
+              <p className="text-xs text-slate-500">
+                * Beispielrechnung ohne Einkommensbonus, Stand Dezember 2026. Mit Einkommensbonus
+                sinkt der Eigenanteil weiter. Individuelle Berechnung auf Anfrage.
               </p>
             </div>
 
@@ -531,7 +531,7 @@ export default function FoerderungPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 * Seit 01.01.2023 gilt automatisch 0 % MwSt. auf PV-Anlagen – kein gesonderter Antrag nötig.
                 Einspeisevergütung variiert je nach Einspeisung und Tarif.
               </p>
