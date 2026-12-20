@@ -435,7 +435,7 @@ export default function HomePage() {
             <p className="text-slate-600 text-sm leading-relaxed mb-6">
               Module z. B. von AIKO, LONGi, Jinko Solar, Trina Solar oder Meyer Burger,
               Wechselrichter von Huawei, SMA, Fronius oder Sungrow, Speicher von BYD,
-              sonnen oder Tesla, Wärmepumpen von Bosch und Roth.
+              sonnen oder Tesla, Wärmepumpen z. B. von Vaillant, Viessmann, Bosch, Stiebel Eltron oder Roth.
             </p>
             <CTAButton href="/hersteller" arrow>Alle Hersteller ansehen</CTAButton>
           </div>

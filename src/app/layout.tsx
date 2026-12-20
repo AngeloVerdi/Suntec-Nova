@@ -107,7 +107,8 @@ const localBusinessSchema = {
     "Photovoltaik für Gewerbe", "Energiekonzepte", "Ladeinfrastruktur",
     "AIKO", "BAUER Solar", "LONGi", "Jinko Solar", "Trina Solar", "JA Solar", "Canadian Solar", "Qcells", "REC",
     "GoodWe", "Huawei", "Sungrow", "Fronius", "SMA", "SolarEdge", "KOSTAL", "Enphase",
-    "BYD", "AlphaESS", "sonnen", "Tesla", "Pylontech", "Bosch", "Roth", "KEBA",
+    "BYD", "AlphaESS", "sonnen", "Tesla", "Pylontech", "KEBA",
+    "Roth", "Vaillant", "Viessmann", "Bosch", "Buderus", "Stiebel Eltron", "WOLF", "Weishaupt", "alpha innotec", "NOVELAN", "WATERKOTTE", "Kermi", "Brötje", "tecalor", "REMKO", "Solvis", "Dimplex", "Daikin", "Panasonic", "Mitsubishi Electric", "Samsung", "LG", "NIBE", "iDM", "OCHSNER", "LAMBDA", "Heliotherm", "Hoval", "ELCO", "Midea", "Toshiba", "Hitachi",
   ],
 };
 
