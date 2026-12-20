@@ -172,7 +172,7 @@ export default function KontaktPage() {
                   <Clock className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#f5a800" }} />
                   <div className="text-sm text-slate-600">
                     <div>Mo–Fr: 08:00 – 17:00 Uhr</div>
-                    <div className="text-slate-400">Sa: nach Vereinbarung</div>
+                    <div className="text-slate-500">Sa: nach Vereinbarung</div>
                   </div>
                 </div>
               </div>
@@ -184,7 +184,7 @@ export default function KontaktPage() {
                 <p className="text-sm font-semibold text-[#071428] mb-1">
                   Beratung vor Ort – im gesamten Rhein-Main-Gebiet
                 </p>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   Wir kommen zu Ihnen. Eine Vor-Ort-Begehung ist kostenlos und
                   unverbindlich. Teilen Sie uns einfach Ihre Adresse im Formular
                   mit.
@@ -211,7 +211,7 @@ export default function KontaktPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-slate-400 mt-4">
+              <p className="text-xs text-slate-500 mt-4">
                 Sie wohnen in einer anderen Region? Sprechen Sie uns trotzdem an –
                 wir prüfen gerne, ob wir für Sie tätig werden können.
               </p>
