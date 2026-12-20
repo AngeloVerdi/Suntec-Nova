@@ -13,7 +13,7 @@ export const reviews = {
   },
   trustpilot: {
     // Auf true setzen, sobald das Trustpilot-Profil aktiviert und öffentlich ist.
-    profileLive: false,
+    profileLive: true,
     profileUrl: "https://de.trustpilot.com/review/suntec-nova.de",
     writeUrl: "https://de.trustpilot.com/evaluate/suntec-nova.de",
   },
