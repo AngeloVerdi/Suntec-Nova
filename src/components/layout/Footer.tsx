@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import BrandGroups from "@/components/sections/BrandGroups";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -7,6 +8,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
+    <>
+    <BrandGroups />
     <footer className="bg-[#071428] text-white">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -24,7 +27,7 @@ export default function Footer() {
                 unoptimized
               />
             </Link>
-            <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-xs">
+            <p className="text-slate-300 text-sm leading-relaxed mb-6 max-w-xs">
               Ihr regionaler Fachbetrieb für Photovoltaik, Wärmepumpen und
               Energieberatung im Rhein-Main-Gebiet. Persönlich, kompetent,
               verlässlich.
@@ -112,19 +115,24 @@ export default function Footer() {
 
           {/* Leistungen */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Leistungen</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">Leistungen</h3>
             <ul className="space-y-2.5">
               {[
                 { href: "/photovoltaik", label: "Photovoltaik" },
                 { href: "/waermepumpe", label: "Wärmepumpe" },
-                { href: "/photovoltaik#speicher", label: "Batteriespeicher" },
+                { href: "/stromspeicher", label: "Stromspeicher" },
+                { href: "/wallbox", label: "Wallbox" },
+                { href: "/notstrom", label: "Notstrom & Ersatzstrom" },
+                { href: "/zaehlerschrank-erneuern", label: "Zählerschrank erneuern" },
+                { href: "/photovoltaik-gewerbe", label: "Photovoltaik für Gewerbe" },
+                { href: "/hersteller", label: "Hersteller" },
                 { href: "/wartung", label: "Wartung & Reinigung" },
                 { href: "/energieberatung", label: "Energieberatung" },
                 { href: "/foerderung", label: "Förderberatung" },
                 { href: "/greentech", label: "♻️ GreenTech Recycling" },
               ].map((link) => (
                 <li key={link.href + link.label}>
-                  <Link href={link.href} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-slate-300 hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -134,11 +142,26 @@ export default function Footer() {
 
           {/* Regionen */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Einsatzgebiete</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">Einsatzgebiete</h3>
             <ul className="space-y-2.5">
-              {siteConfig.serviceAreas.slice(0, 8).map((area) => (
-                <li key={area.slug}>
-                  <span className="text-sm text-slate-400">{area.name}</span>
+              {[
+                { href: "/photovoltaik", label: "Photovoltaik Hanau" },
+                { href: "/waermepumpe", label: "Wärmepumpe Hanau" },
+                { href: "/photovoltaik-frankfurt", label: "Photovoltaik Frankfurt" },
+                { href: "/waermepumpe-frankfurt", label: "Wärmepumpe Frankfurt" },
+                { href: "/photovoltaik-offenbach", label: "Photovoltaik Offenbach" },
+                { href: "/waermepumpe-offenbach", label: "Wärmepumpe Offenbach" },
+                { href: "/photovoltaik-aschaffenburg", label: "Photovoltaik Aschaffenburg" },
+                { href: "/photovoltaik-maintal", label: "Photovoltaik Maintal" },
+                { href: "/photovoltaik-rodgau", label: "Photovoltaik Rodgau" },
+                { href: "/photovoltaik-seligenstadt", label: "Photovoltaik Seligenstadt" },
+                { href: "/photovoltaik-gelnhausen", label: "Photovoltaik Gelnhausen" },
+                { href: "/photovoltaik-main-kinzig-kreis", label: "Main-Kinzig-Kreis" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-slate-300 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -146,10 +169,11 @@ export default function Footer() {
 
           {/* Unternehmen */}
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Unternehmen</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 mb-4">Unternehmen</h3>
             <ul className="space-y-2.5">
               {[
                 { href: "/ueber-uns", label: "Über uns" },
+                { href: "/referenzen", label: "Projekte" },
                 { href: "/foerderung", label: "Förderung" },
                 { href: "/kontakt", label: "Kontakt" },
                 { href: "/impressum", label: "Impressum" },
@@ -157,7 +181,7 @@ export default function Footer() {
                 { href: "/agb", label: "AGB" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-slate-300 hover:text-white transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -167,46 +191,22 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Partners Strip */}
-      <div className="border-t border-white/10 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-[10px] uppercase tracking-widest text-slate-500 mb-6">
-            Unsere Markenpartner
-          </p>
-          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
-            {siteConfig.partners.map((p) => (
-              <div key={p.name} className="flex flex-col items-center gap-1.5 group opacity-50 hover:opacity-100 transition-opacity duration-300">
-                <Image
-                  src={p.logo}
-                  alt={p.name}
-                  width={80}
-                  height={32}
-                  className="h-7 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                  unoptimized
-                />
-                <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-500 group-hover:text-slate-300 transition-colors">
-                  {p.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-400">
             © {year} {siteConfig.companyName}. Alle Rechte vorbehalten.
             Gegründet von {siteConfig.founder.name}.
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/impressum" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Impressum</Link>
-            <Link href="/datenschutz" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Datenschutz</Link>
-            <Link href="/agb" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">AGB</Link>
+            <Link href="/impressum" className="text-xs text-slate-400 hover:text-slate-300 transition-colors">Impressum</Link>
+            <Link href="/datenschutz" className="text-xs text-slate-400 hover:text-slate-300 transition-colors">Datenschutz</Link>
+            <a href="#cookie-einstellungen" className="text-xs text-slate-400 hover:text-slate-300 transition-colors">Cookie-Einstellungen</a>
+            <Link href="/agb" className="text-xs text-slate-400 hover:text-slate-300 transition-colors">AGB</Link>
           </div>
         </div>
       </div>
     </footer>
+    </>
   );
 }
