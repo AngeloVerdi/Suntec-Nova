@@ -126,6 +126,8 @@ export default function Footer() {
                 { href: "/zaehlerschrank-erneuern", label: "Zählerschrank erneuern" },
                 { href: "/photovoltaik-gewerbe", label: "Photovoltaik für Gewerbe" },
                 { href: "/hersteller", label: "Hersteller" },
+                { href: "/komplettservice", label: "Komplettservice aus einer Hand" },
+                { href: "/waermepumpe-foerderung", label: "Wärmepumpe mit Förderberatung" },
                 { href: "/wartung", label: "Wartung & Reinigung" },
                 { href: "/energieberatung", label: "Energieberatung" },
                 { href: "/foerderung", label: "Förderberatung" },
@@ -174,6 +176,7 @@ export default function Footer() {
               {[
                 { href: "/ueber-uns", label: "Über uns" },
                 { href: "/referenzen", label: "Projekte" },
+                { href: "/fragen", label: "Fragen & Antworten" },
                 { href: "/foerderung", label: "Förderung" },
                 { href: "/kontakt", label: "Kontakt" },
                 { href: "/impressum", label: "Impressum" },
