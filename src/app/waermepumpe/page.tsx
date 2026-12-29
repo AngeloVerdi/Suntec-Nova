@@ -65,7 +65,7 @@ const faqWaermepumpe = siteConfig.faqItems.filter((f) =>
 const vorteile = [
   {
     icon: TrendingDown,
-    title: "Bis zu 75 % weniger Heizkosten",
+    title: "Deutlich niedrigere Heizkosten",
     description:
       "Eine Wärmepumpe erzeugt aus 1 kWh Strom 3–5 kWh Wärme. Das bedeutet: drastisch niedrigere Heizkosten, besonders in Kombination mit Photovoltaik.",
   },
@@ -171,7 +171,7 @@ export default function WaermepumpePage() {
               Wärmepumpe Hanau & Rhein-Main
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-              Wärmepumpe im Rhein-Main-Gebiet –{" "}
+              Wärmepumpe in Hanau und im Rhein-Main-Gebiet –{" "}
               <span style={{ color: "#f5a800" }}>nachhaltig heizen, dauerhaft sparen.</span>
             </h1>
             <p className="text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
@@ -234,25 +234,39 @@ export default function WaermepumpePage() {
         </div>
       </section>
 
-      {/* ─── BOSCH BILD ───────────────────────────────────── */}
-      <section className="py-0 bg-white overflow-hidden">
-        <div className="relative w-full h-64 sm:h-80 md:h-[420px]">
-          <Image
-            src="/images/bosch-waermepumpe.jpg"
-            alt="Bosch Wärmepumpe – Installation durch SunTec Nova im Rhein-Main-Gebiet"
-            fill
-            className="object-cover"
-            unoptimized
+      {/* ─── PRAXIS: ÖL → WÄRMEPUMPE ──────────────────────── */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            label="Aus der Praxis"
+            title="Von der Ölheizung zur Wärmepumpe"
+            subtitle="In diesem Einfamilienhaus haben wir einen alten Ölkessel samt Warmwasserbereiter gegen eine Luft-Wasser-Wärmepumpe von Roth getauscht. Planung, Förderantrag, Montage und Elektroinstallation kamen aus einer Hand."
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#071428]/75 via-[#071428]/30 to-transparent" />
-          <div className="absolute inset-0 flex items-center px-8 sm:px-16">
-            <div>
-              <p className="text-white/70 text-sm font-semibold uppercase tracking-widest mb-2">Zum Beispiel – freie Herstellerwahl</p>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
-                Bosch Wärmepumpen –<br />
-                <span style={{ color: "#f5a800" }}>Top-Qualität für Ihr Zuhause.</span>
-              </h3>
-            </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { src: "/images/projekte/heizungsraum-vorher-alte-oelheizung-heizungstausch-suntec-nova-hanau.jpg", alt: "Heizungsraum vor dem Umbau mit altem Ölkessel", label: "Vorher" },
+              { src: "/images/projekte/heizungsraum-nachher-roth-waermepumpe-speicher-suntec-nova-hanau.jpg", alt: "Heizungsraum nach dem Umbau mit Roth-Wärmepumpe und Speicher", label: "Nachher" },
+              { src: "/images/projekte/waermepumpe-roth-luft-wasser-aussengeraet-garten-suntec-nova-hanau.jpg", alt: "Außengerät einer Luft-Wasser-Wärmepumpe an der Hauswand", label: "Außengerät" },
+              { src: "/images/projekte/waermepumpe-aussengeraet-einfamilienhaus-hauswand-suntec-nova-hanau.jpg", alt: "Einfamilienhaus mit neuer Wärmepumpe im Garten", label: "Gesamtansicht" },
+            ].map((img) => (
+              <figure key={img.src} className="relative rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                <div className="relative w-full h-64">
+                  <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
+                </div>
+                <figcaption className="px-4 py-3 text-sm font-semibold text-[#071428]">{img.label}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-12 max-w-3xl">
+            <h2 className="text-2xl font-bold text-[#071428] mb-3">Wärmepumpe im Altbau – geht das?</h2>
+            <p className="text-slate-600 leading-relaxed">
+              Ja, in vielen Fällen. Entscheidend sind Heizkörper, Dämmung und die nötige Vorlauftemperatur.
+              Bei der kostenlosen Eignungsprüfung vor Ort prüfen wir, ob Ihr Haus in Hanau oder Umgebung ohne
+              große Umbauten geeignet ist und welche Förderung Sie erhalten können.{" "}
+              <Link href="/waermepumpe-foerderung" className="font-semibold underline" style={{ color: "#1a6fa8" }}>
+                Mehr zur Förderung der Wärmepumpe
+              </Link>
+            </p>
           </div>
         </div>
       </section>
@@ -430,7 +444,7 @@ export default function WaermepumpePage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Heizkosteneinsparung", value: "bis 75 %", sub: "gegenüber Gas/Öl" },
+                { label: "Wärme pro kWh Strom", value: "3–5 kWh", sub: "je nach Gebäude und Anlage" },
                 { label: "Förderung BEG", value: "bis 70 %", sub: "der förderfähigen Kosten" },
                 { label: "Eigenverbrauch mit Speicher", value: "bis 80 %", sub: "Ihres Solarstroms" },
                 { label: "CO₂-Einsparung", value: "bis 90 %", sub: "gegenüber Gasheizung" },
