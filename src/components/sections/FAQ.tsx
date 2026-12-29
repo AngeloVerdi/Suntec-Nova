@@ -49,8 +49,8 @@ export default function FAQ({
                   style={{ color: "#f5a800" }}
                 />
               </button>
-              {openIndex === i && (
-                <div className="px-6 pb-5">
+              {(
+                <div className="px-6 pb-5" hidden={openIndex !== i}>
                   <div className="h-px bg-slate-100 mb-4" />
                   <p className="text-slate-600 leading-relaxed text-sm">
                     {item.answer}
