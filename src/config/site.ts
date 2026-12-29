@@ -296,9 +296,9 @@ export const siteConfig = {
         "Photovoltaik Hanau, Wärmepumpe Hanau, Solar Rhein-Main, Energieberatung Hanau, SunTec Nova",
     },
     waermepumpe: {
-      title: "Wärmepumpe Hanau & Rhein-Main – Installation",
+      title: "Wärmepumpe Hanau: Förderung & Einbau",
       description:
-        "Wärmepumpe in Hanau & Rhein-Main: herstellerunabhängig – z. B. Vaillant, Viessmann, Bosch, Buderus, Stiebel Eltron, Daikin. Beratung, Förderung, Installation.",
+        "Wärmepumpe in Hanau & Rhein-Main: kostenlose Eignungsprüfung, Förderantrag und Einbau durch unser eigenes Fachteam. Herstellerunabhängig.",
       keywords:
         "Wärmepumpe Hanau, Wärmepumpe Main-Kinzig-Kreis, Wärmepumpe Aschaffenburg, Wärmepumpe Rhein-Main, BEG Förderung, Vaillant Wärmepumpe Hanau, Viessmann Wärmepumpe, Bosch Wärmepumpe, Buderus Wärmepumpe, Stiebel Eltron Wärmepumpe, Daikin Wärmepumpe, Wärmepumpe herstellerunabhängig",
     },

@@ -6,8 +6,8 @@
 export const reviews = {
   google: {
     rating: 5.0,
-    count: 32,
-    asOf: "20.12.2026",
+    count: 34,
+    asOf: "29.12.2026",
     profileUrl: "https://g.page/r/CULhb77Pv6_oEBM",
     writeUrl: "https://g.page/r/CULhb77Pv6_oEBM/review",
   },

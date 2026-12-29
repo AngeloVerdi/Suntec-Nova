@@ -95,9 +95,9 @@ export const landingPages: LandingPage[] = [
     kind: "region",
     service: "Photovoltaik",
     area: "Offenbach am Main",
-    title: "Photovoltaik Offenbach – Solaranlage aus einer Hand",
+    title: "Photovoltaik Offenbach: Solaranlage aus einer Hand",
     description:
-      "Solaranlage in Offenbach am Main und im Kreis Offenbach: Beratung, Planung, Förderung, Montage und Netzanmeldung vom eigenen Team. SunTec Nova, Hanau.",
+      "Photovoltaik in Offenbach am Main: Beratung, Planung, Förderung, Montage und Anmeldung bei den Energienetzen Offenbach – vom Fachbetrieb aus Hanau.",
     h1: "Photovoltaik in Offenbach – Ihre Solaranlage aus einer Hand",
     intro:
       "Ob Offenbach, Mühlheim, Obertshausen, Heusenstamm oder Dietzenbach: SunTec Nova begleitet Sie von der kostenlosen Erstberatung bis zur fertigen Photovoltaikanlage – mit eigenen Elektrikern, Monteuren und eigener Energieberatung.",
@@ -115,9 +115,10 @@ export const landingPages: LandingPage[] = [
       "In Offenbach finden wir viele Altbaudächer mit Gauben, Kaminen und unterschiedlichen Dachneigungen. Deshalb planen wir die Modulbelegung individuell und prüfen vorab, ob Zählerschrank und Hausanschluss für die neue Anlage geeignet sind.",
       "Auf Wunsch kombinieren wir die Photovoltaikanlage mit Stromspeicher, Wallbox oder Wärmepumpe – so nutzen Sie möglichst viel Solarstrom selbst.",
     ],
-    localTitle: "Netzanmeldung und Förderung",
+    localTitle: "Photovoltaik in allen Offenbacher Stadtteilen",
     localText: [
-      "Die Anmeldung Ihrer Anlage beim zuständigen Netzbetreiber und im Marktstammdatenregister übernehmen wir für Sie.",
+      "Wir sind in ganz Offenbach im Einsatz – in der Innenstadt und im Nordend ebenso wie in Bürgel, Rumpenheim, Bieber, Lauterborn, Tempelsee, Rosenhöhe, Buchhügel und Waldheim.",
+      "Die Anmeldung Ihrer Anlage beim Netzbetreiber Energienetze Offenbach und im Marktstammdatenregister übernehmen wir für Sie.",
       "Bundesweite Programme wie der KfW-Kredit und der 0-%-Mehrwertsteuersatz für Wohngebäude gelten auch in Offenbach. Welche weiteren Programme für Sie passen, prüft unsere Energieberatung.",
     ],
     faq: [
