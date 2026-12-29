@@ -162,6 +162,7 @@ export default function HomePage() {
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+              <span className="block text-2xl sm:text-3xl lg:text-4xl mb-2">Photovoltaik & Wärmepumpe in Hanau</span>
               Kosten senken,
               <br />
               <span style={{ color: "#f5a800" }}>Sonne nutzen!</span>
@@ -371,6 +372,27 @@ export default function HomePage() {
 
       {/* ─── FÖRDERUNG ────────────────────────────────────── */}
       <FoerderSection />
+
+      {/* ─── SOLARANLAGE HANAU ───────────────────────────── */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-[#071428] mb-4">
+            Solaranlage in Hanau – von der Beratung bis zur Inbetriebnahme
+          </h2>
+          <p className="text-slate-600 leading-relaxed mb-4">
+            Ob Einfamilienhaus in Großauheim, Reihenhaus in Kesselstadt oder Mehrfamilienhaus in der Innenstadt:
+            Wir planen Ihre Photovoltaikanlage passend zu Dach, Verbrauch und Budget. Unser eigenes Team aus Hanau
+            übernimmt Montage, Elektroinstallation, Zählerschrank und die Anmeldung bei Hanau Netz.
+          </p>
+          <p className="text-slate-600 leading-relaxed">
+            Wir sind in allen Stadtteilen für Sie da – auch in Steinheim, Klein-Auheim, Mittelbuchen, Wolfgang und
+            Lamboy. Auf Wunsch kombinieren wir die Solaranlage mit{" "}
+            <Link href="/stromspeicher" className="font-semibold underline" style={{ color: "#1a6fa8" }}>Stromspeicher</Link>,{" "}
+            <Link href="/wallbox" className="font-semibold underline" style={{ color: "#1a6fa8" }}>Wallbox</Link> oder{" "}
+            <Link href="/waermepumpe" className="font-semibold underline" style={{ color: "#1a6fa8" }}>Wärmepumpe</Link>.
+          </p>
+        </div>
+      </section>
 
       {/* ─── REGION ───────────────────────────────────────── */}
       <RegionSection />
