@@ -153,6 +153,8 @@ export default function Footer() {
                 { href: "/waermepumpe-frankfurt", label: "Wärmepumpe Frankfurt" },
                 { href: "/photovoltaik-offenbach", label: "Photovoltaik Offenbach" },
                 { href: "/waermepumpe-offenbach", label: "Wärmepumpe Offenbach" },
+                { href: "/waermepumpe-aschaffenburg", label: "Wärmepumpe Aschaffenburg" },
+                { href: "/waermepumpe-main-kinzig-kreis", label: "Wärmepumpe Main-Kinzig-Kreis" },
                 { href: "/photovoltaik-aschaffenburg", label: "Photovoltaik Aschaffenburg" },
                 { href: "/photovoltaik-maintal", label: "Photovoltaik Maintal" },
                 { href: "/photovoltaik-rodgau", label: "Photovoltaik Rodgau" },
