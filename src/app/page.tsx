@@ -22,6 +22,7 @@ import {
 import FAQ from "@/components/sections/FAQ";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import RegionSection from "@/components/sections/RegionSection";
+import InstagramVideos from "@/components/sections/InstagramVideos";
 import FoerderSection from "@/components/sections/FoerderSection";
 import ContactForm from "@/components/sections/ContactForm";
 import CTAButton from "@/components/ui/CTAButton";
@@ -393,6 +394,9 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* ─── VIDEOS ───────────────────────────────────────── */}
+      <InstagramVideos />
 
       {/* ─── REGION ───────────────────────────────────────── */}
       <RegionSection />
