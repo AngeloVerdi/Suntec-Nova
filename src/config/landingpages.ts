@@ -313,6 +313,84 @@ export const landingPages: LandingPage[] = [
       { href: "/kontakt", label: "Kontakt" },
     ],
   },
+  {
+    slug: "waermepumpe-aschaffenburg",
+    kind: "region",
+    service: "Wärmepumpe",
+    area: "Aschaffenburg",
+    title: "Wärmepumpe Aschaffenburg – Beratung & Einbau | SunTec Nova",
+    description:
+      "Alte Heizung in Aschaffenburg gegen eine Wärmepumpe tauschen: Beratung, Planung, Einbau und Unterstützung bei der Förderung. SunTec Nova aus Hanau.",
+    h1: "Wärmepumpe in Aschaffenburg",
+    intro:
+      "Sie möchten Ihre alte Heizung in Aschaffenburg gegen eine Wärmepumpe tauschen? SunTec Nova aus Hanau berät Sie, plant die passende Anlage und kümmert sich um den Einbau. Wir arbeiten herstellerunabhängig und wählen das Gerät passend zu Ihrem Haus aus.",
+    image: "/images/beratung.jpg",
+    imageAlt: "Beratung zur Wärmepumpe durch SunTec Nova",
+    photo: { src: "/images/projekte/waermepumpe-bosch-luft-wasser-aussengeraet-suntec-nova-hanau.jpg", alt: "Außengerät einer Bosch-Luft-Wasser-Wärmepumpe – installiert von SunTec Nova" },
+    highlights: [
+      "Heizungstausch inklusive Elektroarbeiten",
+      "Unterstützung bei Förderanträgen",
+      "Herstellerunabhängige Auswahl der Wärmepumpe",
+      "Kombination mit Photovoltaik und Speicher möglich",
+    ],
+    sectionTitle: "Förderung und eigener Solarstrom",
+    sectionText: [
+      "Unsere Energieberatung unterstützt Sie bei der Förderung. Auf Wunsch kombinieren wir die Wärmepumpe mit Photovoltaik und Stromspeicher, damit Sie eigenen Solarstrom zum Heizen nutzen können.",
+    ],
+    faq: [
+      {
+        question: "Kann ich die Wärmepumpe mit meiner Solaranlage kombinieren?",
+        answer:
+          "Ja. Mit Photovoltaik und Speicher können Sie einen Teil des Stroms für die Wärmepumpe selbst erzeugen. Wir planen beides zusammen.",
+      },
+      kontaktFaq,
+    ],
+    related: [
+      { href: "/waermepumpe", label: "Wärmepumpe" },
+      { href: "/photovoltaik-aschaffenburg", label: "Photovoltaik Aschaffenburg" },
+      { href: "/foerderung", label: "Förderung" },
+      { href: "/kontakt", label: "Kontakt" },
+    ],
+  },
+  {
+    slug: "waermepumpe-main-kinzig-kreis",
+    kind: "region",
+    service: "Wärmepumpe",
+    area: "Main-Kinzig-Kreis",
+    title: "Wärmepumpe Main-Kinzig-Kreis – Heizung tauschen | SunTec Nova",
+    description:
+      "Wärmepumpe im Main-Kinzig-Kreis: Beratung, Förderung, Einbau und Elektroanschluss aus einer Hand – von Hanau über Maintal bis Gelnhausen. SunTec Nova.",
+    h1: "Wärmepumpe im Main-Kinzig-Kreis",
+    intro:
+      "Von Hanau über Maintal bis Gelnhausen: Wir planen und bauen Wärmepumpen im ganzen Main-Kinzig-Kreis. Zuerst sehen wir uns Ihr Haus und Ihre jetzige Heizung an. Danach bekommen Sie ein Angebot, das zu Ihrem Gebäude passt.",
+    image: "/images/foerderung.jpg",
+    imageAlt: "Förderberatung für Wärmepumpen bei SunTec Nova",
+    photo: { src: "/images/projekte/waermepumpe-bosch-und-pv-anlage-einfamilienhaus-suntec-nova-hanau.jpg", alt: "Bosch-Wärmepumpe und Photovoltaikanlage an einem Einfamilienhaus – Projekt von SunTec Nova" },
+    highlights: [
+      "Heizungstausch inklusive Elektroarbeiten",
+      "Unterstützung bei Förderanträgen",
+      "Herstellerunabhängige Auswahl der Wärmepumpe",
+      "Betreuung und Service nach dem Einbau",
+    ],
+    sectionTitle: "Alles aus einer Hand",
+    sectionText: [
+      "Beratung, Förderung, Einbau und Elektroanschluss bekommen Sie bei uns aus einer Hand. Auch Photovoltaik, Stromspeicher und Wallbox sind möglich.",
+    ],
+    faq: [
+      {
+        question: "Wer kümmert sich um die Förderung?",
+        answer:
+          "Unsere eigene Energieberatung prüft die passenden Programme und unterstützt Sie bei den Anträgen.",
+      },
+      kontaktFaq,
+    ],
+    related: [
+      { href: "/waermepumpe", label: "Wärmepumpe" },
+      { href: "/photovoltaik-main-kinzig-kreis", label: "Photovoltaik Main-Kinzig-Kreis" },
+      { href: "/foerderung", label: "Förderung" },
+      { href: "/kontakt", label: "Kontakt" },
+    ],
+  },
   // ─── Leistungsseiten ──────────────────────────────────────────────────────
   {
     slug: "stromspeicher",
