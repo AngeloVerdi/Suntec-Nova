@@ -3,7 +3,7 @@
  * Aufruf erst, NACHDEM die interne Anfrage-Mail an info@suntec-nova.de erfolgreich war.
  * Braucht: eine bei Resend bestätigte Domain (suntec-nova.de) und RESEND_API_KEY.
  */
-const ABSENDER = "SunTec Nova GmbH <info@suntec-nova.de>";
+const ABSENDER = "SunTec Nova Team <info@suntec-nova.de>";
 
 const THEMEN: Record<string, string> = {
   photovoltaik: "einer Photovoltaikanlage",
@@ -55,12 +55,12 @@ export function bestaetigung(data: { name?: unknown; interest?: unknown }) {
 <ol style="margin:0 0 20px;padding-left:22px;">${schritte.map((s) => `<li style="margin-bottom:6px;">${s}</li>`).join("")}</ol>
 ${tipp ? `<p style="margin:0 0 20px;">${tipp}</p>` : ""}
 <p style="margin:0 0 20px;">Ist es eilig? Rufen Sie uns an, Montag bis Freitag von 9 bis 17 Uhr:<br><a href="tel:+4915206066696" style="color:#071428;font-weight:bold;font-size:18px;">0152 06066696</a></p>
-<p style="margin:0;">Freundliche Grüße<br>Ihr Team von SunTec Nova</p>
+<p style="margin:0;">Freundliche Grüße<br>Ihr SunTec Nova Team</p>
 </td></tr>
 <tr><td style="padding:18px 28px;background:#f6f8fa;font-size:12px;line-height:1.6;color:#55627a;">${fuss.join("<br>")}<br><a href="https://www.suntec-nova.de" style="color:#55627a;">www.suntec-nova.de</a><br><br>Diese E-Mail wurde automatisch gesendet, weil unser Formular mit dieser Adresse abgeschickt wurde. Waren Sie das nicht? Dann können Sie die E-Mail ignorieren.</td></tr>
 </table></td></tr></table></body></html>`;
 
-  const text = [name ? `Guten Tag ${name},` : "Guten Tag,", "", dank, "", "So geht es weiter:", ...schritte.map((s, i) => `${i + 1}. ${s}`), "", ...(tipp ? [tipp, ""] : []), "Ist es eilig? Rufen Sie uns an, Montag bis Freitag von 9 bis 17 Uhr: 0152 06066696", "", "Freundliche Grüße", "Ihr Team von SunTec Nova", "", "--", ...fuss, "www.suntec-nova.de", "", "Diese E-Mail wurde automatisch gesendet, weil unser Formular mit dieser Adresse abgeschickt wurde. Waren Sie das nicht? Dann können Sie die E-Mail ignorieren."].join("\n");
+  const text = [name ? `Guten Tag ${name},` : "Guten Tag,", "", dank, "", "So geht es weiter:", ...schritte.map((s, i) => `${i + 1}. ${s}`), "", ...(tipp ? [tipp, ""] : []), "Ist es eilig? Rufen Sie uns an, Montag bis Freitag von 9 bis 17 Uhr: 0152 06066696", "", "Freundliche Grüße", "Ihr SunTec Nova Team", "", "--", ...fuss, "www.suntec-nova.de", "", "Diese E-Mail wurde automatisch gesendet, weil unser Formular mit dieser Adresse abgeschickt wurde. Waren Sie das nicht? Dann können Sie die E-Mail ignorieren."].join("\n");
   return { subject, html, text };
 }
 
