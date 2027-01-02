@@ -60,7 +60,7 @@ ${data.message ? `<h3 style="color:#f5a800;margin-top:20px;">Weitere Anmerkungen
         Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "SunTec Nova Website <onboarding@resend.dev>",
+        from: "SunTec Nova Website <anfrage@suntec-nova.de>",
         to: ["info@suntec-nova.de"],
         reply_to: data.email,
         subject: `Neue Anfrage von ${data.name} – SunTec Nova`,
