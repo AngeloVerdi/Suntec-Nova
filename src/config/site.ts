@@ -160,7 +160,7 @@ export const siteConfig = {
     {
       question: "Was kostet eine Wärmepumpe?",
       answer:
-        "Die Gesamtkosten für eine Wärmepumpe liegen je nach Typ und Gebäudegröße typischerweise zwischen 15.000 und 35.000 Euro. Durch staatliche Förderung (BEG) erhalten Sie aktuell bis zu 70 % der förderfähigen Kosten als Zuschuss. Netto investieren viele Eigentümer damit deutlich weniger als erwartet. Wir erstellen Ihnen eine konkrete Kostenschätzung – kostenlos und unverbindlich.",
+        "Die Gesamtkosten für eine Wärmepumpe liegen je nach Typ und Gebäudegröße bei ca. 15.000 bis 35.000 Euro vor Förderung. Durch staatliche Förderung (BEG) erhalten Sie aktuell bis zu 70 % der förderfähigen Kosten als Zuschuss. Netto investieren viele Eigentümer damit deutlich weniger als erwartet. Wir erstellen Ihnen eine konkrete Kostenschätzung – kostenlos und unverbindlich.",
     },
     {
       question: "Lohnt sich eine Wärmepumpe im Altbau?",
@@ -200,7 +200,7 @@ export const siteConfig = {
     {
       question: "Was kostet eine Photovoltaikanlage?",
       answer:
-        "Eine typische Photovoltaikanlage für ein Einfamilienhaus (6–10 kWp) kostet zwischen 8.000 und 18.000 Euro inklusive Installation. Seit Januar 2023 gilt 0 % Mehrwertsteuer auf PV-Anlagen. Mit einem Batteriespeicher kommen je nach Kapazität weitere 5.000 bis 12.000 Euro hinzu. Wir erstellen Ihnen eine kostenlose Wirtschaftlichkeitsberechnung.",
+        "Eine typische Photovoltaikanlage für ein Einfamilienhaus (6–10 kWp) kostet ca. 8.000 bis 18.000 Euro inklusive Installation. Der Preis hängt von Größe, Dach und Technik ab, den genauen Preis nennen wir Ihnen im kostenlosen Angebot. Seit Januar 2023 gilt 0 % Mehrwertsteuer auf PV-Anlagen. Mit einem Batteriespeicher kommen je nach Kapazität weitere ca. 5.000 bis 15.000 Euro hinzu. Wir erstellen Ihnen eine kostenlose Wirtschaftlichkeitsberechnung.",
     },
     {
       question: "Wie oft muss eine PV-Anlage gewartet werden?",

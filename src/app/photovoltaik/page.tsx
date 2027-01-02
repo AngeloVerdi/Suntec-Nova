@@ -20,6 +20,10 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import FoerderSection from "@/components/sections/FoerderSection";
 import { siteConfig } from "@/config/site";
 
+// Stündlich neu erzeugen, damit die Winteraktion nach dem 28.02.2027 von selbst verschwindet
+export const revalidate = 3600;
+const WINTERAKTION_ENDE = new Date("2027-03-01T00:00:00+01:00");
+
 export const metadata: Metadata = {
   title: siteConfig.seo.photovoltaik.title,
   description: siteConfig.seo.photovoltaik.description,
@@ -92,6 +96,7 @@ const pvFaq = siteConfig.faqItems.filter((f) =>
 );
 
 export default function PhotovoltaikPage() {
+  const winteraktion = new Date() < WINTERAKTION_ENDE;
   return (
     <>
       <script
@@ -138,8 +143,8 @@ export default function PhotovoltaikPage() {
               Photovoltaik Hanau & Rhein-Main
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-              Eigener Strom vom Dach –{" "}
-              <span style={{ color: "#f5a800" }}>Stromkosten dauerhaft senken.</span>
+              Photovoltaik in Hanau –{" "}
+              <span style={{ color: "#f5a800" }}>eigener Strom vom Dach</span>
             </h1>
             <p className="text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
               SunTec Nova plant und installiert Ihre Photovoltaikanlage im
@@ -147,6 +152,12 @@ export default function PhotovoltaikPage() {
               mit allem was dazugehört: Beratung, Anmeldung, Förderung,
               Inbetriebnahme.
             </p>
+            {winteraktion && (
+              <div className="rounded-xl px-5 py-4 mb-8 max-w-2xl" style={{ background: "#f5a800", color: "#071428" }}>
+                <p className="text-lg font-bold">Winteraktion: 15 % Rabatt auf Ihre komplette PV-Anlage</p>
+                <p className="text-sm">Gültig für neue Aufträge bis einschließlich 28.02.2027.</p>
+              </div>
+            )}
             <div className="flex flex-wrap gap-4 mb-10">
               <CTAButton href="/kontakt" size="lg" arrow>
                 Kostenlose PV-Beratung anfragen
@@ -278,8 +289,8 @@ export default function PhotovoltaikPage() {
               </div>
               <h3 className="text-xl font-bold text-white mb-3">Batteriespeicher – lohnt er sich?</h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
-                Ein Batteriespeicher kostet zwischen 5.000 und 15.000 Euro je
-                nach Kapazität. Er lohnt sich, wenn Sie:
+                Ein Batteriespeicher kostet ca. 5.000 bis 15.000 Euro, je
+                nach Größe und Hersteller. Er lohnt sich, wenn Sie:
               </p>
               <ul className="space-y-2 mb-6">
                 {[
