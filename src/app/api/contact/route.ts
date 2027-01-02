@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import { sendeKundenbestaetigung } from "@/lib/kundenbestaetigung";
 
 export async function POST(req: NextRequest) {
   try {
@@ -75,6 +76,9 @@ ${data.message ? `<h3 style="color:#f5a800;margin-top:20px;">Weitere Anmerkungen
         { status: 500 }
       );
     }
+
+    // Automatische Antwort an den Kunden; ein Fehler dabei stört die Anfrage nicht
+    after(() => sendeKundenbestaetigung(raw));
 
     return NextResponse.json({ success: true });
   } catch (err) {

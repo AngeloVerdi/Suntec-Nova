@@ -38,7 +38,7 @@ export default function DatenschutzPage() {
             {
               title: "3a. E-Mail-Versand (Kontaktformulare)",
               content:
-                "Die über die Kontaktformulare auf dieser Website übermittelten Daten (Name, E-Mail-Adresse, Telefonnummer, Nachricht) werden zum Versand der Benachrichtigungs-E-Mail an uns über den Dienst Resend (Resend Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) verarbeitet. Dies gilt für das Kontaktformular unter suntec-nova.de/kontakt sowie das Formular des Bereichs GreenTech Recycling unter suntec-nova.de/greentech/kontakt. Resend ist als Auftragsverarbeiter gemäß Art. 28 DSGVO vertraglich gebunden. Die Daten werden ausschließlich zur Weiterleitung der Anfrage genutzt und nicht dauerhaft bei Resend gespeichert. Weitere Informationen: https://resend.com/legal/privacy-policy",
+                "Die über die Kontaktformulare auf dieser Website übermittelten Daten (Name, E-Mail-Adresse, Telefonnummer, Nachricht) werden zum Versand der Benachrichtigungs-E-Mail an uns und einer automatischen Eingangsbestätigung an die von Ihnen angegebene E-Mail-Adresse über den Dienst Resend (Resend Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA) verarbeitet. Dies gilt für das Kontaktformular unter suntec-nova.de/kontakt sowie das Formular des Bereichs GreenTech Recycling unter suntec-nova.de/greentech/kontakt. Resend ist als Auftragsverarbeiter gemäß Art. 28 DSGVO vertraglich gebunden. Die Daten werden ausschließlich zur Weiterleitung und Bestätigung der Anfrage genutzt und nicht dauerhaft bei Resend gespeichert. Weitere Informationen: https://resend.com/legal/privacy-policy",
             },
             {
               title: "4. Cookies und Einwilligung",
