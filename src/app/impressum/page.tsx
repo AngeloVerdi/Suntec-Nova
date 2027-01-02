@@ -78,13 +78,6 @@ export default function ImpressumPage() {
             </p>
           </section>
         </div>
-
-        <div className="mt-12 pt-8 border-t border-slate-100">
-          <p className="text-xs text-slate-500">
-            Bitte ersetzen Sie die Platzhalter [in eckigen Klammern] durch Ihre
-            tatsächlichen Unternehmensdaten, bevor Sie diese Seite veröffentlichen.
-          </p>
-        </div>
       </div>
     </div>
   );
