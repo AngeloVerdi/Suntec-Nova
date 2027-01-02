@@ -41,7 +41,7 @@ export function bestaetigung(data: { name?: unknown; interest?: unknown }) {
   // Nur bei Solar- und Heizungsthemen nach Fotos fragen (nicht beim GreenTech-Formular)
   const tipp = !thema ? "" : "Haben Sie Fotos vom Dach, vom Zählerschrank oder von der Heizung? Antworten Sie einfach auf diese E-Mail und hängen Sie die Bilder an. Dann geht es schneller.";
   const subject = "Ihre Anfrage bei SunTec Nova ist angekommen";
-  const fuss = ["SunTec Nova GmbH", "Im Schloßhof 5, 63450 Hanau", "Amtsgericht Hanau, HRB 99910", "USt-IdNr. DE368162960"];
+  const fuss = ["SunTec Nova GmbH", "Im Schloßhof 5, 63450 Hanau", "Geschäftsführer: Ivan Angelov Iliev", "Amtsgericht Hanau, HRB 99910", "USt-IdNr. DE368162960"];
 
   const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${subject}</title></head>
 <body style="margin:0;background:#eef1f5;font-family:Arial,Helvetica,sans-serif;color:#1b2a41;">

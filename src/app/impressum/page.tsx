@@ -26,7 +26,8 @@ export default function ImpressumPage() {
               {siteConfig.companyName}<br />
               {siteConfig.street}<br />
               {siteConfig.postalCode} {siteConfig.city}<br />
-              {siteConfig.state}, {siteConfig.country}
+              {siteConfig.state}, {siteConfig.country}<br /><br />
+              Vertreten durch den Geschäftsführer: Ivan Angelov Iliev
             </p>
           </section>
 
@@ -50,7 +51,7 @@ export default function ImpressumPage() {
           <section>
             <h2 className="text-xl font-bold text-[#071428] mb-3">Verantwortlich für den Inhalt (§ 18 MStV)</h2>
             <p className="text-slate-600 text-sm leading-relaxed">
-              Angelov Ivan Iliev<br />
+              Ivan Angelov Iliev<br />
               {siteConfig.street}<br />
               {siteConfig.postalCode} {siteConfig.city}
             </p>
