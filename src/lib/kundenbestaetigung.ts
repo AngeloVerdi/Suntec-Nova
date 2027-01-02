@@ -25,7 +25,12 @@ export function gueltigeEmail(roh: unknown): string {
   return e.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(e) ? e : "";
 }
 
-export function bestaetigung(data: { name?: unknown; interest?: unknown }) {
+// Mindestens 6 Ziffern, sonst gilt die Telefonnummer als nicht angegeben
+export function hatTelefon(roh: unknown): boolean {
+  return (String(roh ?? "").match(/\d/g) ?? []).length >= 6;
+}
+
+export function bestaetigung(data: { name?: unknown; phone?: unknown; interest?: unknown }) {
   const name = sichererName(data.name);
   const key = String(data.interest ?? "");
   const thema = Object.hasOwn(THEMEN, key) ? THEMEN[key] : "";
@@ -40,6 +45,8 @@ export function bestaetigung(data: { name?: unknown; interest?: unknown }) {
   ];
   // Nur bei Solar- und Heizungsthemen nach Fotos fragen (nicht beim GreenTech-Formular)
   const tipp = !thema ? "" : "Haben Sie Fotos vom Dach, vom Zählerschrank oder von der Heizung? Antworten Sie einfach auf diese E-Mail und hängen Sie die Bilder an. Dann geht es schneller.";
+  const nummerTitel = hatTelefon(data.phone) ? "" : "Wie können wir Sie telefonisch erreichen?";
+  const nummerText = "In Ihrer Anfrage fehlt noch eine Telefonnummer. Antworten Sie einfach kurz auf diese E-Mail mit Ihrer Nummer und der Uhrzeit, die Ihnen am besten passt. Dann rufen wir Sie an.";
   const subject = "Ihre Anfrage bei SunTec Nova ist angekommen";
   const fuss = ["SunTec Nova GmbH", "Im Schloßhof 5, 63450 Hanau", "Geschäftsführer: Ivan Angelov Iliev", "Amtsgericht Hanau, HRB 99910", "USt-IdNr. DE368162960"];
 
@@ -51,7 +58,7 @@ export function bestaetigung(data: { name?: unknown; interest?: unknown }) {
 <tr><td style="padding:28px;font-size:16px;line-height:1.55;">
 <p style="margin:0 0 14px;">${anrede}</p>
 <p style="margin:0 0 20px;">${dank}</p>
-<p style="margin:0 0 8px;font-weight:bold;">So geht es weiter</p>
+${nummerTitel ? `<div style="margin:0 0 22px;padding:16px 18px;background:#fff4d6;"><p style="margin:0 0 6px;font-weight:bold;">${nummerTitel}</p><p style="margin:0;">${nummerText}</p></div>` : ""}<p style="margin:0 0 8px;font-weight:bold;">So geht es weiter</p>
 <ol style="margin:0 0 20px;padding-left:22px;">${schritte.map((s) => `<li style="margin-bottom:6px;">${s}</li>`).join("")}</ol>
 ${tipp ? `<p style="margin:0 0 20px;">${tipp}</p>` : ""}
 <p style="margin:0 0 20px;">Ist es eilig? Rufen Sie uns an, Montag bis Freitag von 9 bis 17 Uhr:<br><a href="tel:+4915206066696" style="color:#071428;font-weight:bold;font-size:18px;">0152 06066696</a></p>
@@ -60,12 +67,12 @@ ${tipp ? `<p style="margin:0 0 20px;">${tipp}</p>` : ""}
 <tr><td style="padding:18px 28px;background:#f6f8fa;font-size:12px;line-height:1.6;color:#55627a;">${fuss.join("<br>")}<br><a href="https://www.suntec-nova.de" style="color:#55627a;">www.suntec-nova.de</a><br><br>Diese E-Mail wurde automatisch gesendet, weil unser Formular mit dieser Adresse abgeschickt wurde. Waren Sie das nicht? Dann können Sie die E-Mail ignorieren.</td></tr>
 </table></td></tr></table></body></html>`;
 
-  const text = [name ? `Guten Tag ${name},` : "Guten Tag,", "", dank, "", "So geht es weiter:", ...schritte.map((s, i) => `${i + 1}. ${s}`), "", ...(tipp ? [tipp, ""] : []), "Ist es eilig? Rufen Sie uns an, Montag bis Freitag von 9 bis 17 Uhr: 0152 06066696", "", "Freundliche Grüße", "Ihr SunTec Nova Team", "", "--", ...fuss, "www.suntec-nova.de", "", "Diese E-Mail wurde automatisch gesendet, weil unser Formular mit dieser Adresse abgeschickt wurde. Waren Sie das nicht? Dann können Sie die E-Mail ignorieren."].join("\n");
+  const text = [name ? `Guten Tag ${name},` : "Guten Tag,", "", dank, "", ...(nummerTitel ? [nummerTitel, nummerText, ""] : []), "So geht es weiter:", ...schritte.map((s, i) => `${i + 1}. ${s}`), "", ...(tipp ? [tipp, ""] : []), "Ist es eilig? Rufen Sie uns an, Montag bis Freitag von 9 bis 17 Uhr: 0152 06066696", "", "Freundliche Grüße", "Ihr SunTec Nova Team", "", "--", ...fuss, "www.suntec-nova.de", "", "Diese E-Mail wurde automatisch gesendet, weil unser Formular mit dieser Adresse abgeschickt wurde. Waren Sie das nicht? Dann können Sie die E-Mail ignorieren."].join("\n");
   return { subject, html, text };
 }
 
 /** Wirft nie einen Fehler: Die Anfrage des Kunden ist da schon bei uns angekommen. */
-export async function sendeKundenbestaetigung(data: { name?: unknown; email?: unknown; interest?: unknown }): Promise<boolean> {
+export async function sendeKundenbestaetigung(data: { name?: unknown; email?: unknown; phone?: unknown; interest?: unknown }): Promise<boolean> {
   const an = gueltigeEmail(data.email);
   if (!an) return false;
   try {
